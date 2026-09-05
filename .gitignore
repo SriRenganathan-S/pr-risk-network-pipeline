@@ -23,9 +23,7 @@ dbt/devflow/dbt_packages/
 dbt/devflow/logs/
 
 # Data files (raw pulled data shouldn't be committed - too large, and regenerable)
-data/*.json
-data/*.parquet
-data/*.csv
+data/
 
 # ML model artifacts (can be large binary files)
 ml/models/*.pkl
