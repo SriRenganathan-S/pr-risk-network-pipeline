@@ -1,0 +1,43 @@
+# Environment variables and secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+.venv/
+env/
+*.egg-info/
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/webserver_config.py
+
+# dbt
+dbt/devflow/target/
+dbt/devflow/dbt_packages/
+dbt/devflow/logs/
+
+# Data files (raw pulled data shouldn't be committed - too large, and regenerable)
+data/*.json
+data/*.parquet
+data/*.csv
+
+# ML model artifacts (can be large binary files)
+ml/models/*.pkl
+ml/models/*.joblib
+
+# RAG vector store
+rag/chroma_db/
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Docker
+docker/volumes/
