@@ -3473,3 +3473,59 @@ drop table if exists "pr_risk_pipeline"."public"."fact_commits__dbt_backup" casc
 [0m22:14:24.990895 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7558A9DF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E75540FF50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755FA0AD0>]}
 [0m22:14:24.991255 [debug] [MainThread]: Flushing usage events
 [0m22:14:25.968596 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m03:22:28.574961 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000267CB8EBE00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000267CDD87ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000267CDD879D0>]}
+
+
+============================== 03:22:28.632843 | 409aead2-a204-4fa5-93f6-24f320728e8f ==============================
+[0m03:22:28.632843 [info ] [MainThread]: Running with dbt=1.12.3
+[0m03:22:28.634795 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'maximum_seed_size_mib': '1', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'profiles_dir': 'C:\\Users\\SRI RENGANATHAN\\.dbt', 'log_path': 'C:\\Users\\SRI RENGANATHAN\\Desktop\\pr-risk-network-pipeline\\pr_risk_dbt\\logs', 'fail_fast': 'False', 'version_check': 'True', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'invocation_command': 'dbt debug', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m03:22:28.991192 [info ] [MainThread]: dbt version: 1.12.3
+[0m03:22:28.992292 [info ] [MainThread]: python version: 3.13.14
+[0m03:22:28.993326 [info ] [MainThread]: python path: C:\Users\SRI RENGANATHAN\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+[0m03:22:28.994218 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m03:22:29.412437 [info ] [MainThread]: Using profiles dir at C:\Users\SRI RENGANATHAN\.dbt
+[0m03:22:29.413813 [info ] [MainThread]: Using profiles.yml file at C:\Users\SRI RENGANATHAN\.dbt\profiles.yml
+[0m03:22:29.414923 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\dbt_project.yml
+[0m03:22:29.431265 [info ] [MainThread]: adapter type: postgres
+[0m03:22:29.432512 [info ] [MainThread]: adapter version: 1.11.0
+[0m03:22:29.749327 [info ] [MainThread]: Configuration:
+[0m03:22:29.750425 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m03:22:29.751401 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m03:22:29.752349 [info ] [MainThread]: Required dependencies:
+[0m03:22:29.753284 [debug] [MainThread]: Executing "git --help"
+[0m03:22:29.859444 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m03:22:29.860764 [debug] [MainThread]: STDERR: "b''"
+[0m03:22:29.861545 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m03:22:29.862633 [info ] [MainThread]: Connection:
+[0m03:22:29.863623 [info ] [MainThread]:   host: localhost
+[0m03:22:29.864565 [info ] [MainThread]:   port: 5433
+[0m03:22:29.865409 [info ] [MainThread]:   user: devuser
+[0m03:22:29.866244 [info ] [MainThread]:   database: pr_risk_pipeline
+[0m03:22:29.867109 [info ] [MainThread]:   schema: public
+[0m03:22:29.868003 [info ] [MainThread]:   connect_timeout: 10
+[0m03:22:29.869025 [info ] [MainThread]:   role: None
+[0m03:22:29.869927 [info ] [MainThread]:   search_path: None
+[0m03:22:29.870855 [info ] [MainThread]:   keepalives_idle: 0
+[0m03:22:29.871723 [info ] [MainThread]:   sslmode: None
+[0m03:22:29.872585 [info ] [MainThread]:   sslcert: None
+[0m03:22:29.873533 [info ] [MainThread]:   sslkey: None
+[0m03:22:29.875536 [info ] [MainThread]:   sslrootcert: None
+[0m03:22:29.876607 [info ] [MainThread]:   application_name: dbt
+[0m03:22:29.877521 [info ] [MainThread]:   autocommit: False
+[0m03:22:29.878392 [info ] [MainThread]:   retries: 1
+[0m03:22:29.880096 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m03:22:31.087109 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m03:22:36.338232 [debug] [MainThread]: Using postgres connection "debug"
+[0m03:22:36.339007 [debug] [MainThread]: On debug: select 1 as id
+[0m03:22:36.339726 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m03:22:36.426525 [debug] [MainThread]: SQL status: SELECT 1 in 0.087 seconds
+[0m03:22:36.428384 [debug] [MainThread]: On debug: Close
+[0m03:22:36.429147 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m03:22:36.431491 [info ] [MainThread]: [32mAll checks passed![0m
+[0m03:22:36.434635 [debug] [MainThread]: Command `dbt debug` succeeded at 03:22:36.433941 after 8.32 seconds
+[0m03:22:36.435530 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m03:22:36.436574 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000267CDE4B820>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000267CF196330>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000267CF0FFF00>]}
+[0m03:22:36.437612 [debug] [MainThread]: Flushing usage events
+[0m03:22:37.544411 [debug] [MainThread]: An error was encountered while trying to flush usage events
