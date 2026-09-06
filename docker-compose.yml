@@ -42,7 +42,16 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
 
+  ollama:
+    image: ollama/ollama
+    container_name: pr_risk_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
 volumes:
   pg_warehouse_data:
   minio_data:
   pgadmin_data:
+  ollama_data:
