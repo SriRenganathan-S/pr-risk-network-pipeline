@@ -8,3 +8,4 @@ sources:
       - name: raw_commits
       - name: raw_reviews
       - name: raw_issues
+      - name: raw_pr_details

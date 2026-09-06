@@ -2005,3 +2005,1471 @@ drop table if exists "pr_risk_pipeline"."public"."fact_commits__dbt_backup" casc
 [0m17:41:27.172642 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025301020DD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000252FD3FDDF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000253012EDBB0>]}
 [0m17:41:27.174200 [debug] [MainThread]: Flushing usage events
 [0m17:41:28.121717 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:09:40.609759 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E9152D010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E939CFED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E939CF890>]}
+
+
+============================== 18:09:40.619308 | ffb8b113-0052-4b50-bf8f-6f815aaca596 ==============================
+[0m18:09:40.619308 [info ] [MainThread]: Running with dbt=1.12.3
+[0m18:09:40.620894 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\SRI RENGANATHAN\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt debug', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Users\\SRI RENGANATHAN\\Desktop\\pr-risk-network-pipeline\\pr_risk_dbt\\logs'}
+[0m18:09:40.678102 [info ] [MainThread]: dbt version: 1.12.3
+[0m18:09:40.679231 [info ] [MainThread]: python version: 3.13.14
+[0m18:09:40.680480 [info ] [MainThread]: python path: C:\Users\SRI RENGANATHAN\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+[0m18:09:40.681724 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m18:09:40.807105 [info ] [MainThread]: Using profiles dir at C:\Users\SRI RENGANATHAN\.dbt
+[0m18:09:40.808275 [info ] [MainThread]: Using profiles.yml file at C:\Users\SRI RENGANATHAN\.dbt\profiles.yml
+[0m18:09:40.809313 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\dbt_project.yml
+[0m18:09:40.811902 [info ] [MainThread]: adapter type: postgres
+[0m18:09:40.813092 [info ] [MainThread]: adapter version: 1.11.0
+[0m18:09:41.106870 [info ] [MainThread]: Configuration:
+[0m18:09:41.113600 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m18:09:41.115183 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m18:09:41.116512 [info ] [MainThread]: Required dependencies:
+[0m18:09:41.118185 [debug] [MainThread]: Executing "git --help"
+[0m18:09:41.211109 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m18:09:41.212022 [debug] [MainThread]: STDERR: "b''"
+[0m18:09:41.212764 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m18:09:41.213790 [info ] [MainThread]: Connection:
+[0m18:09:41.214923 [info ] [MainThread]:   host: localhost
+[0m18:09:41.215731 [info ] [MainThread]:   port: 5433
+[0m18:09:41.216581 [info ] [MainThread]:   user: devuser
+[0m18:09:41.217390 [info ] [MainThread]:   database: pr_risk_pipeline
+[0m18:09:41.218121 [info ] [MainThread]:   schema: public
+[0m18:09:41.218992 [info ] [MainThread]:   connect_timeout: 10
+[0m18:09:41.219926 [info ] [MainThread]:   role: None
+[0m18:09:41.220783 [info ] [MainThread]:   search_path: None
+[0m18:09:41.221835 [info ] [MainThread]:   keepalives_idle: 0
+[0m18:09:41.222842 [info ] [MainThread]:   sslmode: None
+[0m18:09:41.223761 [info ] [MainThread]:   sslcert: None
+[0m18:09:41.224937 [info ] [MainThread]:   sslkey: None
+[0m18:09:41.226080 [info ] [MainThread]:   sslrootcert: None
+[0m18:09:41.227080 [info ] [MainThread]:   application_name: dbt
+[0m18:09:41.227914 [info ] [MainThread]:   autocommit: False
+[0m18:09:41.228774 [info ] [MainThread]:   retries: 1
+[0m18:09:41.230381 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m18:09:42.171843 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m18:09:42.451553 [debug] [MainThread]: Using postgres connection "debug"
+[0m18:09:42.452512 [debug] [MainThread]: On debug: select 1 as id
+[0m18:09:42.453334 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m18:09:42.499489 [debug] [MainThread]: SQL status: SELECT 1 in 0.046 seconds
+[0m18:09:42.501422 [debug] [MainThread]: On debug: Close
+[0m18:09:42.502324 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m18:09:42.503767 [info ] [MainThread]: [32mAll checks passed![0m
+[0m18:09:42.505844 [debug] [MainThread]: Command `dbt debug` succeeded at 18:09:42.505626 after 2.19 seconds
+[0m18:09:42.506965 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m18:09:42.507943 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E93AEE8B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E91488A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E93D127A0>]}
+[0m18:09:42.508733 [debug] [MainThread]: Flushing usage events
+[0m18:09:43.676140 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:12:34.022650 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3AC2D010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E113D90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E113890>]}
+
+
+============================== 22:12:34.033845 | dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e ==============================
+[0m22:12:34.033845 [info ] [MainThread]: Running with dbt=1.12.3
+[0m22:12:34.034555 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\SRI RENGANATHAN\\.dbt', 'invocation_command': 'dbt run', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Users\\SRI RENGANATHAN\\Desktop\\pr-risk-network-pipeline\\pr_risk_dbt\\logs'}
+[0m22:12:34.325120 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3C024180>]}
+[0m22:12:34.387115 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3AAE18C0>]}
+[0m22:12:34.388686 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m22:12:34.782486 [debug] [MainThread]: checksum: 7606ce9c3f50048835edb509bec17aab58105b56afe11b5139ac297da8436aac, vars: {}, profile: pr_risk_dbt, target: dev, version: 1.12.3
+[0m22:12:35.166293 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m22:12:35.166687 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m22:12:35.166938 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m22:12:35.175398 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E7AE050>]}
+[0m22:12:35.275184 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\manifest.json
+[0m22:12:35.279307 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\semantic_manifest.json
+[0m22:12:35.375099 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\osi_document.json
+[0m22:12:35.414922 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E8C97C0>]}
+[0m22:12:35.415377 [info ] [MainThread]: Found 9 models, 4 sources, 477 macros
+[0m22:12:35.415779 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E918590>]}
+[0m22:12:35.417845 [info ] [MainThread]: 
+[0m22:12:35.418289 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m22:12:35.418622 [info ] [MainThread]: 
+[0m22:12:35.419138 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m22:12:35.423159 [debug] [ThreadPool]: Acquiring new postgres connection 'list_pr_risk_pipeline'
+[0m22:12:35.677891 [debug] [ThreadPool]: Using postgres connection "list_pr_risk_pipeline"
+[0m22:12:35.678316 [debug] [ThreadPool]: On list_pr_risk_pipeline: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "connection_name": "list_pr_risk_pipeline"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m22:12:35.678603 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m22:12:35.701193 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.023 seconds
+[0m22:12:35.702484 [debug] [ThreadPool]: On list_pr_risk_pipeline: Close
+[0m22:12:35.704384 [debug] [ThreadPool]: Acquiring new postgres connection 'list_pr_risk_pipeline_public'
+[0m22:12:35.708944 [debug] [ThreadPool]: Using postgres connection "list_pr_risk_pipeline_public"
+[0m22:12:35.709281 [debug] [ThreadPool]: On list_pr_risk_pipeline_public: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "connection_name": "list_pr_risk_pipeline_public"} */
+select
+      'pr_risk_pipeline' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'pr_risk_pipeline' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'pr_risk_pipeline' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+    union all
+    select distinct
+     'pr_risk_pipeline' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public'
+  
+[0m22:12:35.709565 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m22:12:35.733509 [debug] [ThreadPool]: SQL status: SELECT 10 in 0.024 seconds
+[0m22:12:35.734983 [debug] [ThreadPool]: On list_pr_risk_pipeline_public: ROLLBACK
+[0m22:12:35.736113 [debug] [ThreadPool]: On list_pr_risk_pipeline_public: Close
+[0m22:12:35.741361 [debug] [MainThread]: Using postgres connection "master"
+[0m22:12:35.741758 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m22:12:35.742140 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m22:12:35.759721 [debug] [MainThread]: SQL status: SELECT 0 in 0.017 seconds
+[0m22:12:35.761210 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3EB39CC0>]}
+[0m22:12:35.761674 [debug] [MainThread]: On master: ROLLBACK
+[0m22:12:35.762499 [debug] [MainThread]: On master: COMMIT
+[0m22:12:35.762855 [debug] [MainThread]: Using postgres connection "master"
+[0m22:12:35.763174 [debug] [MainThread]: On master: COMMIT
+[0m22:12:35.764439 [debug] [MainThread]: SQL status: COMMIT in 0.001 seconds
+[0m22:12:35.764758 [debug] [MainThread]: On master: Close
+[0m22:12:35.776388 [debug] [Thread-1 (]: Began running node model.pr_risk_dbt.dim_date
+[0m22:12:35.776894 [debug] [Thread-2 (]: Began running node model.pr_risk_dbt.stg_commits
+[0m22:12:35.777320 [debug] [Thread-4 (]: Began running node model.pr_risk_dbt.stg_pull_requests
+[0m22:12:35.777679 [debug] [Thread-3 (]: Began running node model.pr_risk_dbt.stg_issues
+[0m22:12:35.778160 [info ] [Thread-1 (]: 1 of 9 START sql table model public.dim_date ................................... [RUN]
+[0m22:12:35.778561 [info ] [Thread-2 (]: 2 of 9 START sql view model public.stg_commits ................................. [RUN]
+[0m22:12:35.779980 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.pr_risk_dbt.dim_date'
+[0m22:12:35.779034 [info ] [Thread-4 (]: 4 of 9 START sql view model public.stg_pull_requests ........................... [RUN]
+[0m22:12:35.780562 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.pr_risk_dbt.stg_commits'
+[0m22:12:35.779415 [info ] [Thread-3 (]: 3 of 9 START sql view model public.stg_issues .................................. [RUN]
+[0m22:12:35.781036 [debug] [Thread-1 (]: Began compiling node model.pr_risk_dbt.dim_date
+[0m22:12:35.781482 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.pr_risk_dbt.stg_pull_requests'
+[0m22:12:35.781817 [debug] [Thread-2 (]: Began compiling node model.pr_risk_dbt.stg_commits
+[0m22:12:35.782244 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.pr_risk_dbt.stg_issues'
+[0m22:12:35.787142 [debug] [Thread-1 (]: Writing injected SQL for node "model.pr_risk_dbt.dim_date"
+[0m22:12:35.787545 [debug] [Thread-4 (]: Began compiling node model.pr_risk_dbt.stg_pull_requests
+[0m22:12:35.789057 [debug] [Thread-2 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_commits"
+[0m22:12:35.789423 [debug] [Thread-3 (]: Began compiling node model.pr_risk_dbt.stg_issues
+[0m22:12:35.791073 [debug] [Thread-4 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_pull_requests"
+[0m22:12:35.792758 [debug] [Thread-3 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_issues"
+[0m22:12:35.793490 [debug] [Thread-1 (]: Began executing node model.pr_risk_dbt.dim_date
+[0m22:12:35.827028 [debug] [Thread-1 (]: Writing runtime sql for node "model.pr_risk_dbt.dim_date"
+[0m22:12:35.827661 [debug] [Thread-2 (]: Began executing node model.pr_risk_dbt.stg_commits
+[0m22:12:35.841247 [debug] [Thread-4 (]: Began executing node model.pr_risk_dbt.stg_pull_requests
+[0m22:12:35.843939 [debug] [Thread-2 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_commits"
+[0m22:12:35.847197 [debug] [Thread-4 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_pull_requests"
+[0m22:12:35.848092 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:12:35.848616 [debug] [Thread-3 (]: Began executing node model.pr_risk_dbt.stg_issues
+[0m22:12:35.849026 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with date_spine as (
+    select generate_series(
+        '2010-01-01'::date,
+        current_date + interval '1 year',
+        interval '1 day'
+    )::date as date_day
+)
+
+select
+    row_number() over (order by date_day) as date_key,
+    date_day,
+    extract(year from date_day) as year,
+    extract(month from date_day) as month,
+    extract(day from date_day) as day,
+    extract(dow from date_day) as day_of_week,
+    to_char(date_day, 'Day') as day_name,
+    to_char(date_day, 'Month') as month_name
+from date_spine
+  );
+  
+[0m22:12:35.852152 [debug] [Thread-3 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_issues"
+[0m22:12:35.852607 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m22:12:35.853007 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:12:35.853491 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:12:35.854082 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+
+  create view "pr_risk_pipeline"."public"."stg_commits__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    sha,
+    author_name,
+    author_email,
+    author_login,
+    commit_date::timestamp as commit_date,
+    message,
+    html_url
+from "pr_risk_pipeline"."public"."raw_commits"
+  );
+[0m22:12:35.854526 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+
+  create view "pr_risk_pipeline"."public"."stg_pull_requests__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    pr_number,
+    title,
+    state,
+    user_login as author,
+    created_at::timestamp as created_at,
+    updated_at::timestamp as updated_at,
+    closed_at::timestamp as closed_at,
+    merged_at::timestamp as merged_at,
+    draft,
+    html_url
+from "pr_risk_pipeline"."public"."raw_pull_requests"
+  );
+[0m22:12:35.854997 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m22:12:35.855376 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m22:12:35.856061 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:12:35.856700 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+
+  create view "pr_risk_pipeline"."public"."stg_issues__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    issue_number,
+    title,
+    state,
+    user_login as author,
+    created_at::timestamp as created_at,
+    updated_at::timestamp as updated_at,
+    closed_at::timestamp as closed_at,
+    comments,
+    html_url
+from "pr_risk_pipeline"."public"."raw_issues"
+  );
+[0m22:12:35.857143 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m22:12:35.872033 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.017 seconds
+[0m22:12:35.872585 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.017 seconds
+[0m22:12:35.878341 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:12:35.881782 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:12:35.882420 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+alter table "pr_risk_pipeline"."public"."stg_commits__dbt_tmp" rename to "stg_commits"
+[0m22:12:35.883071 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."stg_pull_requests__dbt_tmp" rename to "stg_pull_requests"
+[0m22:12:35.884677 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:35.885152 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m22:12:35.899803 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: COMMIT
+[0m22:12:35.900261 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.043 seconds
+[0m22:12:35.900661 [debug] [Thread-1 (]: SQL status: SELECT 6458 in 0.048 seconds
+[0m22:12:35.902205 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: COMMIT
+[0m22:12:35.902605 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:12:35.904480 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:12:35.909346 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:12:35.909747 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:12:35.910420 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: COMMIT
+[0m22:12:35.911047 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+alter table "pr_risk_pipeline"."public"."stg_issues__dbt_tmp" rename to "stg_issues"
+[0m22:12:35.911403 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+alter table "pr_risk_pipeline"."public"."dim_date" rename to "dim_date__dbt_backup"
+[0m22:12:35.911734 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: COMMIT
+[0m22:12:35.913065 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:35.913425 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:35.915237 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:12:35.915618 [debug] [Thread-4 (]: SQL status: COMMIT in 0.004 seconds
+[0m22:12:35.917011 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: COMMIT
+[0m22:12:35.917341 [debug] [Thread-2 (]: SQL status: COMMIT in 0.005 seconds
+[0m22:12:35.917715 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+alter table "pr_risk_pipeline"."public"."dim_date__dbt_tmp" rename to "dim_date"
+[0m22:12:35.922270 [debug] [Thread-4 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_pull_requests__dbt_backup"
+[0m22:12:35.922685 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:12:35.924506 [debug] [Thread-2 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_commits__dbt_backup"
+[0m22:12:35.928313 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:12:35.928693 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m22:12:35.929005 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: COMMIT
+[0m22:12:35.929674 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:12:35.930018 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_pull_requests__dbt_backup" cascade
+[0m22:12:35.933043 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: COMMIT
+[0m22:12:35.933476 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_commits__dbt_backup" cascade
+[0m22:12:35.933900 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:12:35.934304 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: COMMIT
+[0m22:12:35.934670 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m22:12:35.935102 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m22:12:35.935445 [debug] [Thread-3 (]: SQL status: COMMIT in 0.002 seconds
+[0m22:12:35.937571 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: Close
+[0m22:12:35.937920 [debug] [Thread-1 (]: SQL status: COMMIT in 0.003 seconds
+[0m22:12:35.939121 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: Close
+[0m22:12:35.940524 [debug] [Thread-3 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_issues__dbt_backup"
+[0m22:12:35.942396 [debug] [Thread-1 (]: Applying DROP to: "pr_risk_pipeline"."public"."dim_date__dbt_backup"
+[0m22:12:35.944424 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:12:35.947285 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:12:35.947708 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_issues__dbt_backup" cascade
+[0m22:12:35.948119 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+drop table if exists "pr_risk_pipeline"."public"."dim_date__dbt_backup" cascade
+[0m22:12:35.948867 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3EB2D6D0>]}
+[0m22:12:35.949327 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3EC760A0>]}
+[0m22:12:35.949670 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m22:12:35.950282 [info ] [Thread-4 (]: 4 of 9 OK created sql view model public.stg_pull_requests ...................... [[32mCREATE VIEW[0m in 0.16s]
+[0m22:12:35.952056 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: Close
+[0m22:12:35.950777 [info ] [Thread-2 (]: 2 of 9 OK created sql view model public.stg_commits ............................ [[32mCREATE VIEW[0m in 0.16s]
+[0m22:12:35.952816 [debug] [Thread-4 (]: Finished running node model.pr_risk_dbt.stg_pull_requests
+[0m22:12:35.953155 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.005 seconds
+[0m22:12:35.953661 [debug] [Thread-2 (]: Finished running node model.pr_risk_dbt.stg_commits
+[0m22:12:35.954198 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3ECD1EF0>]}
+[0m22:12:35.954601 [debug] [Thread-4 (]: Began running node model.pr_risk_dbt.stg_reviews
+[0m22:12:35.956042 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: Close
+[0m22:12:35.956566 [debug] [Thread-2 (]: Began running node model.pr_risk_dbt.dim_repo
+[0m22:12:35.957160 [info ] [Thread-3 (]: 3 of 9 OK created sql view model public.stg_issues ............................. [[32mCREATE VIEW[0m in 0.17s]
+[0m22:12:35.958768 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3EC15050>]}
+[0m22:12:35.957611 [info ] [Thread-4 (]: 5 of 9 START sql view model public.stg_reviews ................................. [RUN]
+[0m22:12:35.959447 [debug] [Thread-3 (]: Finished running node model.pr_risk_dbt.stg_issues
+[0m22:12:35.958261 [info ] [Thread-2 (]: 6 of 9 START sql table model public.dim_repo ................................... [RUN]
+[0m22:12:35.960747 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_pull_requests, now model.pr_risk_dbt.stg_reviews)
+[0m22:12:35.960188 [info ] [Thread-1 (]: 1 of 9 OK created sql table model public.dim_date .............................. [[32mSELECT 6458[0m in 0.18s]
+[0m22:12:35.961598 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_commits, now model.pr_risk_dbt.dim_repo)
+[0m22:12:35.961977 [debug] [Thread-4 (]: Began compiling node model.pr_risk_dbt.stg_reviews
+[0m22:12:35.962539 [debug] [Thread-1 (]: Finished running node model.pr_risk_dbt.dim_date
+[0m22:12:35.962882 [debug] [Thread-2 (]: Began compiling node model.pr_risk_dbt.dim_repo
+[0m22:12:35.964657 [debug] [Thread-4 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_reviews"
+[0m22:12:35.966908 [debug] [Thread-2 (]: Writing injected SQL for node "model.pr_risk_dbt.dim_repo"
+[0m22:12:35.968234 [debug] [Thread-4 (]: Began executing node model.pr_risk_dbt.stg_reviews
+[0m22:12:35.971020 [debug] [Thread-4 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_reviews"
+[0m22:12:35.971460 [debug] [Thread-2 (]: Began executing node model.pr_risk_dbt.dim_repo
+[0m22:12:35.974104 [debug] [Thread-2 (]: Writing runtime sql for node "model.pr_risk_dbt.dim_repo"
+[0m22:12:35.975178 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:12:35.975644 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:12:35.976057 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+
+  create view "pr_risk_pipeline"."public"."stg_reviews__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    pr_number,
+    review_id,
+    reviewer_login,
+    state,
+    submitted_at::timestamp as submitted_at,
+    html_url
+from "pr_risk_pipeline"."public"."raw_reviews"
+  );
+[0m22:12:35.976488 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."dim_repo__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with repos as (
+    select distinct repo
+    from "pr_risk_pipeline"."public"."stg_pull_requests"
+)
+
+select
+    row_number() over (order by repo) as repo_key,
+    repo,
+    split_part(repo, '/', 1) as repo_owner,
+    split_part(repo, '/', 2) as repo_name
+from repos
+  );
+  
+[0m22:12:35.976891 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:12:35.977277 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m22:12:35.991793 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.015 seconds
+[0m22:12:35.994552 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:12:35.994914 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+alter table "pr_risk_pipeline"."public"."stg_reviews__dbt_tmp" rename to "stg_reviews"
+[0m22:12:35.996000 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:35.997418 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_reviews: COMMIT
+[0m22:12:35.997882 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:12:35.998272 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_reviews: COMMIT
+[0m22:12:36.000244 [debug] [Thread-4 (]: SQL status: COMMIT in 0.001 seconds
+[0m22:12:36.003127 [debug] [Thread-4 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_reviews__dbt_backup"
+[0m22:12:36.004279 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:12:36.004832 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_reviews__dbt_backup" cascade
+[0m22:12:36.006432 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m22:12:36.008321 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_reviews: Close
+[0m22:12:36.009548 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E0BDCC0>]}
+[0m22:12:36.010384 [info ] [Thread-4 (]: 5 of 9 OK created sql view model public.stg_reviews ............................ [[32mCREATE VIEW[0m in 0.05s]
+[0m22:12:36.011327 [debug] [Thread-4 (]: Finished running node model.pr_risk_dbt.stg_reviews
+[0m22:12:36.012283 [debug] [Thread-3 (]: Began running node model.pr_risk_dbt.dim_contributor
+[0m22:12:36.013486 [debug] [Thread-2 (]: SQL status: SELECT 3 in 0.036 seconds
+[0m22:12:36.016773 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:12:36.013037 [info ] [Thread-3 (]: 7 of 9 START sql table model public.dim_contributor ............................ [RUN]
+[0m22:12:36.017492 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+alter table "pr_risk_pipeline"."public"."dim_repo" rename to "dim_repo__dbt_backup"
+[0m22:12:36.018084 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_issues, now model.pr_risk_dbt.dim_contributor)
+[0m22:12:36.018664 [debug] [Thread-3 (]: Began compiling node model.pr_risk_dbt.dim_contributor
+[0m22:12:36.021912 [debug] [Thread-3 (]: Writing injected SQL for node "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.022406 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m22:12:36.024953 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:12:36.025471 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+alter table "pr_risk_pipeline"."public"."dim_repo__dbt_tmp" rename to "dim_repo"
+[0m22:12:36.026476 [debug] [Thread-3 (]: Began executing node model.pr_risk_dbt.dim_contributor
+[0m22:12:36.027113 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.031660 [debug] [Thread-3 (]: Writing runtime sql for node "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.033668 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: COMMIT
+[0m22:12:36.034237 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:12:36.034603 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: COMMIT
+[0m22:12:36.035232 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.035697 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."dim_contributor__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with all_contributors as (
+    select author as login from "pr_risk_pipeline"."public"."stg_pull_requests" where author is not null
+    union
+    select author_login as login from "pr_risk_pipeline"."public"."stg_commits" where author_login is not null
+    union
+    select reviewer_login as login from "pr_risk_pipeline"."public"."stg_reviews" where reviewer_login is not null
+    union
+    select author as login from "pr_risk_pipeline"."public"."stg_issues" where author is not null
+),
+
+distinct_contributors as (
+    select distinct login
+    from all_contributors
+)
+
+select
+    row_number() over (order by login) as contributor_key,
+    login,
+    case when login ilike '%[bot]%' then true else false end as is_bot
+from distinct_contributors
+  );
+  
+[0m22:12:36.036087 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:12:36.036622 [debug] [Thread-2 (]: SQL status: COMMIT in 0.002 seconds
+[0m22:12:36.038264 [debug] [Thread-2 (]: Applying DROP to: "pr_risk_pipeline"."public"."dim_repo__dbt_backup"
+[0m22:12:36.039217 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:12:36.039580 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+drop table if exists "pr_risk_pipeline"."public"."dim_repo__dbt_backup" cascade
+[0m22:12:36.044329 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.004 seconds
+[0m22:12:36.046777 [debug] [Thread-2 (]: On model.pr_risk_dbt.dim_repo: Close
+[0m22:12:36.047738 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E27A450>]}
+[0m22:12:36.048528 [info ] [Thread-2 (]: 6 of 9 OK created sql table model public.dim_repo .............................. [[32mSELECT 3[0m in 0.09s]
+[0m22:12:36.049334 [debug] [Thread-2 (]: Finished running node model.pr_risk_dbt.dim_repo
+[0m22:12:36.129149 [debug] [Thread-3 (]: SQL status: SELECT 12416 in 0.093 seconds
+[0m22:12:36.131621 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.132010 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+alter table "pr_risk_pipeline"."public"."dim_contributor" rename to "dim_contributor__dbt_backup"
+[0m22:12:36.133179 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.134977 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.135303 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+alter table "pr_risk_pipeline"."public"."dim_contributor__dbt_tmp" rename to "dim_contributor"
+[0m22:12:36.136292 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.137773 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: COMMIT
+[0m22:12:36.138106 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.138404 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: COMMIT
+[0m22:12:36.141821 [debug] [Thread-3 (]: SQL status: COMMIT in 0.003 seconds
+[0m22:12:36.143406 [debug] [Thread-3 (]: Applying DROP to: "pr_risk_pipeline"."public"."dim_contributor__dbt_backup"
+[0m22:12:36.144069 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:12:36.144385 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+drop table if exists "pr_risk_pipeline"."public"."dim_contributor__dbt_backup" cascade
+[0m22:12:36.147868 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m22:12:36.149061 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_contributor: Close
+[0m22:12:36.149677 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E27A030>]}
+[0m22:12:36.150249 [info ] [Thread-3 (]: 7 of 9 OK created sql table model public.dim_contributor ....................... [[32mSELECT 12416[0m in 0.13s]
+[0m22:12:36.150902 [debug] [Thread-3 (]: Finished running node model.pr_risk_dbt.dim_contributor
+[0m22:12:36.151554 [debug] [Thread-1 (]: Began running node model.pr_risk_dbt.fact_commits
+[0m22:12:36.152332 [debug] [Thread-4 (]: Began running node model.pr_risk_dbt.fact_pull_requests
+[0m22:12:36.152026 [info ] [Thread-1 (]: 8 of 9 START sql table model public.fact_commits ............................... [RUN]
+[0m22:12:36.152909 [info ] [Thread-4 (]: 9 of 9 START sql table model public.fact_pull_requests ......................... [RUN]
+[0m22:12:36.153491 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.dim_date, now model.pr_risk_dbt.fact_commits)
+[0m22:12:36.153895 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_reviews, now model.pr_risk_dbt.fact_pull_requests)
+[0m22:12:36.154258 [debug] [Thread-1 (]: Began compiling node model.pr_risk_dbt.fact_commits
+[0m22:12:36.154685 [debug] [Thread-4 (]: Began compiling node model.pr_risk_dbt.fact_pull_requests
+[0m22:12:36.156959 [debug] [Thread-1 (]: Writing injected SQL for node "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.159130 [debug] [Thread-4 (]: Writing injected SQL for node "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.160340 [debug] [Thread-4 (]: Began executing node model.pr_risk_dbt.fact_pull_requests
+[0m22:12:36.160780 [debug] [Thread-1 (]: Began executing node model.pr_risk_dbt.fact_commits
+[0m22:12:36.163871 [debug] [Thread-4 (]: Writing runtime sql for node "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.166724 [debug] [Thread-1 (]: Writing runtime sql for node "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.168044 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.168522 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.168916 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."fact_pull_requests__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with pr as (
+    select * from "pr_risk_pipeline"."public"."stg_pull_requests"
+),
+
+repo_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_repo"
+),
+
+contributor_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_contributor"
+),
+
+date_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_date"
+)
+
+select
+    pr.repo,
+    pr.pr_number,
+    repo_dim.repo_key,
+    contributor_dim.contributor_key as author_key,
+    date_dim.date_key as created_date_key,
+    pr.title,
+    pr.state,
+    pr.draft,
+    pr.created_at,
+    pr.updated_at,
+    pr.closed_at,
+    pr.merged_at,
+    case when pr.merged_at is not null then true else false end as was_merged,
+    case
+        when pr.merged_at is not null
+        then extract(epoch from (pr.merged_at - pr.created_at)) / 3600.0
+        else null
+    end as hours_to_merge,
+    case
+        when pr.closed_at is not null and pr.merged_at is null
+        then extract(epoch from (pr.closed_at - pr.created_at)) / 3600.0
+        else null
+    end as hours_to_close_without_merge,
+    pr.html_url
+from pr
+left join repo_dim on pr.repo = repo_dim.repo
+left join contributor_dim on pr.author = contributor_dim.login
+left join date_dim on pr.created_at::date = date_dim.date_day
+  );
+  
+[0m22:12:36.169339 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."fact_commits__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with commits as (
+    select * from "pr_risk_pipeline"."public"."stg_commits"
+),
+
+repo_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_repo"
+),
+
+contributor_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_contributor"
+),
+
+date_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_date"
+)
+
+select
+    commits.repo,
+    commits.sha,
+    repo_dim.repo_key,
+    contributor_dim.contributor_key as author_key,
+    date_dim.date_key as commit_date_key,
+    commits.author_name,
+    commits.commit_date,
+    commits.message,
+    commits.html_url
+from commits
+left join repo_dim on commits.repo = repo_dim.repo
+left join contributor_dim on commits.author_login = contributor_dim.login
+left join date_dim on commits.commit_date::date = date_dim.date_day
+  );
+  
+[0m22:12:36.169744 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:12:36.170167 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:12:36.792631 [debug] [Thread-1 (]: SQL status: SELECT 19763 in 0.622 seconds
+[0m22:12:36.795406 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.795838 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+alter table "pr_risk_pipeline"."public"."fact_commits" rename to "fact_commits__dbt_backup"
+[0m22:12:36.797290 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.799321 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.799779 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+alter table "pr_risk_pipeline"."public"."fact_commits__dbt_tmp" rename to "fact_commits"
+[0m22:12:36.800980 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.802626 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: COMMIT
+[0m22:12:36.802991 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.803313 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: COMMIT
+[0m22:12:36.830168 [debug] [Thread-1 (]: SQL status: COMMIT in 0.026 seconds
+[0m22:12:36.832555 [debug] [Thread-1 (]: Applying DROP to: "pr_risk_pipeline"."public"."fact_commits__dbt_backup"
+[0m22:12:36.833371 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:12:36.833744 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+drop table if exists "pr_risk_pipeline"."public"."fact_commits__dbt_backup" cascade
+[0m22:12:36.838790 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.005 seconds
+[0m22:12:36.840283 [debug] [Thread-1 (]: On model.pr_risk_dbt.fact_commits: Close
+[0m22:12:36.841147 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3EBBBB90>]}
+[0m22:12:36.841911 [info ] [Thread-1 (]: 8 of 9 OK created sql table model public.fact_commits .......................... [[32mSELECT 19763[0m in 0.69s]
+[0m22:12:36.842735 [debug] [Thread-1 (]: Finished running node model.pr_risk_dbt.fact_commits
+[0m22:12:36.852922 [debug] [Thread-4 (]: SQL status: SELECT 12301 in 0.683 seconds
+[0m22:12:36.855455 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.855882 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."fact_pull_requests" rename to "fact_pull_requests__dbt_backup"
+[0m22:12:36.857277 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.859385 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.859769 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."fact_pull_requests__dbt_tmp" rename to "fact_pull_requests"
+[0m22:12:36.861222 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:12:36.863272 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: COMMIT
+[0m22:12:36.863835 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.864363 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: COMMIT
+[0m22:12:36.867281 [debug] [Thread-4 (]: SQL status: COMMIT in 0.002 seconds
+[0m22:12:36.869159 [debug] [Thread-4 (]: Applying DROP to: "pr_risk_pipeline"."public"."fact_pull_requests__dbt_backup"
+[0m22:12:36.870106 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:12:36.870563 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+drop table if exists "pr_risk_pipeline"."public"."fact_pull_requests__dbt_backup" cascade
+[0m22:12:36.875154 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.004 seconds
+[0m22:12:36.876686 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_pull_requests: Close
+[0m22:12:36.877501 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'dc6d6e88-ed06-4b22-b432-aa5b15d3bc3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3EBBB290>]}
+[0m22:12:36.878115 [info ] [Thread-4 (]: 9 of 9 OK created sql table model public.fact_pull_requests .................... [[32mSELECT 12301[0m in 0.72s]
+[0m22:12:36.878868 [debug] [Thread-4 (]: Finished running node model.pr_risk_dbt.fact_pull_requests
+[0m22:12:36.880465 [debug] [MainThread]: On master: COMMIT
+[0m22:12:36.880891 [debug] [MainThread]: Using postgres connection "master"
+[0m22:12:36.881235 [debug] [MainThread]: On master: COMMIT
+[0m22:12:36.881509 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m22:12:36.894684 [debug] [MainThread]: SQL status: COMMIT in 0.013 seconds
+[0m22:12:36.895111 [debug] [MainThread]: On master: Close
+[0m22:12:36.895656 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m22:12:36.896038 [debug] [MainThread]: Connection 'list_pr_risk_pipeline' was properly closed.
+[0m22:12:36.896339 [debug] [MainThread]: Connection 'list_pr_risk_pipeline_public' was properly closed.
+[0m22:12:36.896687 [debug] [MainThread]: Connection 'model.pr_risk_dbt.fact_commits' was properly closed.
+[0m22:12:36.897002 [debug] [MainThread]: Connection 'model.pr_risk_dbt.dim_repo' was properly closed.
+[0m22:12:36.897257 [debug] [MainThread]: Connection 'model.pr_risk_dbt.fact_pull_requests' was properly closed.
+[0m22:12:36.897492 [debug] [MainThread]: Connection 'model.pr_risk_dbt.dim_contributor' was properly closed.
+[0m22:12:36.897904 [info ] [MainThread]: 
+[0m22:12:36.898437 [info ] [MainThread]: Finished running 5 table models, 4 view models in 0 hours 0 minutes and 1.48 seconds (1.48s).
+[0m22:12:36.900299 [debug] [MainThread]: Command end result
+[0m22:12:36.933818 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\manifest.json
+[0m22:12:36.937893 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\semantic_manifest.json
+[0m22:12:36.942140 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\osi_document.json
+[0m22:12:36.949671 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\run_results.json
+[0m22:12:36.950058 [info ] [MainThread]: 
+[0m22:12:36.950546 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m22:12:36.950980 [info ] [MainThread]: 
+[0m22:12:36.951369 [info ] [MainThread]: Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+[0m22:12:36.952582 [debug] [MainThread]: Command `dbt run` succeeded at 22:12:36.952475 after 3.04 seconds
+[0m22:12:36.952929 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3E24CE30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3C691790>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020F3A168E90>]}
+[0m22:12:36.953275 [debug] [MainThread]: Flushing usage events
+[0m22:12:37.601915 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:14:22.342521 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7541CD010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755613D90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755613890>]}
+
+
+============================== 22:14:22.346764 | 43345f36-4b7e-4d6f-a447-d92f692540d3 ==============================
+[0m22:14:22.346764 [info ] [MainThread]: Running with dbt=1.12.3
+[0m22:14:22.347531 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\SRI RENGANATHAN\\.dbt', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt run', 'log_path': 'C:\\Users\\SRI RENGANATHAN\\Desktop\\pr-risk-network-pipeline\\pr_risk_dbt\\logs'}
+[0m22:14:22.555671 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E754524180>]}
+[0m22:14:22.618717 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7540A18C0>]}
+[0m22:14:22.619977 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m22:14:23.010109 [debug] [MainThread]: checksum: 7606ce9c3f50048835edb509bec17aab58105b56afe11b5139ac297da8436aac, vars: {}, profile: pr_risk_dbt, target: dev, version: 1.12.3
+[0m22:14:23.147854 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 2 files changed.
+[0m22:14:23.148386 [debug] [MainThread]: Partial parsing: added file: pr_risk_dbt://models\staging\stg_pr_details.sql
+[0m22:14:23.149177 [debug] [MainThread]: Partial parsing: updated file: pr_risk_dbt://models\staging\sources.yml
+[0m22:14:23.149510 [debug] [MainThread]: Partial parsing: updated file: pr_risk_dbt://models\marts\fact_pull_requests.sql
+[0m22:14:23.643670 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755CAB250>]}
+[0m22:14:23.720173 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\manifest.json
+[0m22:14:23.723532 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\semantic_manifest.json
+[0m22:14:23.747418 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\osi_document.json
+[0m22:14:23.759080 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755F66E40>]}
+[0m22:14:23.759527 [info ] [MainThread]: Found 10 models, 5 sources, 477 macros
+[0m22:14:23.759940 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755EF74D0>]}
+[0m22:14:23.761908 [info ] [MainThread]: 
+[0m22:14:23.762344 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m22:14:23.762808 [info ] [MainThread]: 
+[0m22:14:23.763371 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m22:14:23.767472 [debug] [ThreadPool]: Acquiring new postgres connection 'list_pr_risk_pipeline'
+[0m22:14:23.861492 [debug] [ThreadPool]: Using postgres connection "list_pr_risk_pipeline"
+[0m22:14:23.861893 [debug] [ThreadPool]: On list_pr_risk_pipeline: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "connection_name": "list_pr_risk_pipeline"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m22:14:23.862163 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m22:14:23.883514 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.021 seconds
+[0m22:14:23.884768 [debug] [ThreadPool]: On list_pr_risk_pipeline: Close
+[0m22:14:23.886756 [debug] [ThreadPool]: Acquiring new postgres connection 'list_pr_risk_pipeline_public'
+[0m22:14:23.891396 [debug] [ThreadPool]: Using postgres connection "list_pr_risk_pipeline_public"
+[0m22:14:23.891739 [debug] [ThreadPool]: On list_pr_risk_pipeline_public: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "connection_name": "list_pr_risk_pipeline_public"} */
+select
+      'pr_risk_pipeline' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'pr_risk_pipeline' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'pr_risk_pipeline' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+    union all
+    select distinct
+     'pr_risk_pipeline' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public'
+  
+[0m22:14:23.892107 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m22:14:23.910089 [debug] [ThreadPool]: SQL status: SELECT 14 in 0.018 seconds
+[0m22:14:23.911555 [debug] [ThreadPool]: On list_pr_risk_pipeline_public: ROLLBACK
+[0m22:14:23.912465 [debug] [ThreadPool]: On list_pr_risk_pipeline_public: Close
+[0m22:14:23.918091 [debug] [MainThread]: Using postgres connection "master"
+[0m22:14:23.918479 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m22:14:23.918811 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m22:14:23.962660 [debug] [MainThread]: SQL status: SELECT 4 in 0.044 seconds
+[0m22:14:23.964674 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7571672B0>]}
+[0m22:14:23.965092 [debug] [MainThread]: On master: ROLLBACK
+[0m22:14:23.966057 [debug] [MainThread]: On master: COMMIT
+[0m22:14:23.966429 [debug] [MainThread]: Using postgres connection "master"
+[0m22:14:23.966715 [debug] [MainThread]: On master: COMMIT
+[0m22:14:23.967965 [debug] [MainThread]: SQL status: COMMIT in 0.001 seconds
+[0m22:14:23.968369 [debug] [MainThread]: On master: Close
+[0m22:14:23.973190 [debug] [Thread-1 (]: Began running node model.pr_risk_dbt.dim_date
+[0m22:14:23.973734 [debug] [Thread-3 (]: Began running node model.pr_risk_dbt.stg_issues
+[0m22:14:23.974113 [debug] [Thread-4 (]: Began running node model.pr_risk_dbt.stg_pr_details
+[0m22:14:23.974475 [debug] [Thread-2 (]: Began running node model.pr_risk_dbt.stg_commits
+[0m22:14:23.975047 [info ] [Thread-1 (]: 1 of 10 START sql table model public.dim_date .................................. [RUN]
+[0m22:14:23.975720 [info ] [Thread-3 (]: 3 of 10 START sql view model public.stg_issues ................................. [RUN]
+[0m22:14:23.976196 [info ] [Thread-4 (]: 4 of 10 START sql view model public.stg_pr_details ............................. [RUN]
+[0m22:14:23.977294 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.pr_risk_dbt.dim_date'
+[0m22:14:23.976713 [info ] [Thread-2 (]: 2 of 10 START sql view model public.stg_commits ................................ [RUN]
+[0m22:14:23.977940 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.pr_risk_dbt.stg_issues'
+[0m22:14:23.978403 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.pr_risk_dbt.stg_pr_details'
+[0m22:14:23.978761 [debug] [Thread-1 (]: Began compiling node model.pr_risk_dbt.dim_date
+[0m22:14:23.979193 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.pr_risk_dbt.stg_commits'
+[0m22:14:23.979593 [debug] [Thread-3 (]: Began compiling node model.pr_risk_dbt.stg_issues
+[0m22:14:23.979943 [debug] [Thread-4 (]: Began compiling node model.pr_risk_dbt.stg_pr_details
+[0m22:14:23.984490 [debug] [Thread-1 (]: Writing injected SQL for node "model.pr_risk_dbt.dim_date"
+[0m22:14:23.984884 [debug] [Thread-2 (]: Began compiling node model.pr_risk_dbt.stg_commits
+[0m22:14:23.987001 [debug] [Thread-3 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_issues"
+[0m22:14:23.988607 [debug] [Thread-4 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_pr_details"
+[0m22:14:23.990076 [debug] [Thread-2 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_commits"
+[0m22:14:23.991161 [debug] [Thread-1 (]: Began executing node model.pr_risk_dbt.dim_date
+[0m22:14:24.024324 [debug] [Thread-1 (]: Writing runtime sql for node "model.pr_risk_dbt.dim_date"
+[0m22:14:24.025217 [debug] [Thread-3 (]: Began executing node model.pr_risk_dbt.stg_issues
+[0m22:14:24.025658 [debug] [Thread-2 (]: Began executing node model.pr_risk_dbt.stg_commits
+[0m22:14:24.026001 [debug] [Thread-4 (]: Began executing node model.pr_risk_dbt.stg_pr_details
+[0m22:14:24.041529 [debug] [Thread-3 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_issues"
+[0m22:14:24.044330 [debug] [Thread-2 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_commits"
+[0m22:14:24.044766 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:14:24.047322 [debug] [Thread-4 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_pr_details"
+[0m22:14:24.047993 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with date_spine as (
+    select generate_series(
+        '2010-01-01'::date,
+        current_date + interval '1 year',
+        interval '1 day'
+    )::date as date_day
+)
+
+select
+    row_number() over (order by date_day) as date_key,
+    date_day,
+    extract(year from date_day) as year,
+    extract(month from date_day) as month,
+    extract(day from date_day) as day,
+    extract(dow from date_day) as day_of_week,
+    to_char(date_day, 'Day') as day_name,
+    to_char(date_day, 'Month') as month_name
+from date_spine
+  );
+  
+[0m22:14:24.048627 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m22:14:24.049139 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:14:24.049541 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+
+  create view "pr_risk_pipeline"."public"."stg_issues__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    issue_number,
+    title,
+    state,
+    user_login as author,
+    created_at::timestamp as created_at,
+    updated_at::timestamp as updated_at,
+    closed_at::timestamp as closed_at,
+    comments,
+    html_url
+from "pr_risk_pipeline"."public"."raw_issues"
+  );
+[0m22:14:24.049932 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m22:14:24.050413 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:14:24.050918 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+
+  create view "pr_risk_pipeline"."public"."stg_commits__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    sha,
+    author_name,
+    author_email,
+    author_login,
+    commit_date::timestamp as commit_date,
+    message,
+    html_url
+from "pr_risk_pipeline"."public"."raw_commits"
+  );
+[0m22:14:24.051401 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m22:14:24.051825 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pr_details"
+[0m22:14:24.052501 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pr_details: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pr_details"} */
+
+  create view "pr_risk_pipeline"."public"."stg_pr_details__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    pr_number,
+    additions,
+    deletions,
+    changed_files,
+    comments,
+    review_comments,
+    commits_count,
+    (coalesce(additions, 0) + coalesce(deletions, 0)) as total_lines_changed
+from "pr_risk_pipeline"."public"."raw_pr_details"
+  );
+[0m22:14:24.053048 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m22:14:24.065927 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.014 seconds
+[0m22:14:24.066468 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.017 seconds
+[0m22:14:24.072122 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:14:24.074565 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:14:24.074942 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+alter table "pr_risk_pipeline"."public"."stg_commits" rename to "stg_commits__dbt_backup"
+[0m22:14:24.075373 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+alter table "pr_risk_pipeline"."public"."stg_issues" rename to "stg_issues__dbt_backup"
+[0m22:14:24.077134 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.077511 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m22:14:24.079375 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:14:24.079846 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.027 seconds
+[0m22:14:24.081693 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:14:24.082071 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+alter table "pr_risk_pipeline"."public"."stg_commits__dbt_tmp" rename to "stg_commits"
+[0m22:14:24.083783 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pr_details"
+[0m22:14:24.084191 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+alter table "pr_risk_pipeline"."public"."stg_issues__dbt_tmp" rename to "stg_issues"
+[0m22:14:24.084616 [debug] [Thread-1 (]: SQL status: SELECT 6458 in 0.036 seconds
+[0m22:14:24.085004 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pr_details: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pr_details"} */
+alter table "pr_risk_pipeline"."public"."stg_pr_details__dbt_tmp" rename to "stg_pr_details"
+[0m22:14:24.090177 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:14:24.090562 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.005 seconds
+[0m22:14:24.090950 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.006 seconds
+[0m22:14:24.091401 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+alter table "pr_risk_pipeline"."public"."dim_date" rename to "dim_date__dbt_backup"
+[0m22:14:24.100505 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.009 seconds
+[0m22:14:24.108104 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: COMMIT
+[0m22:14:24.109952 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: COMMIT
+[0m22:14:24.111296 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pr_details: COMMIT
+[0m22:14:24.111640 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.111977 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:14:24.112326 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:14:24.112658 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pr_details"
+[0m22:14:24.114598 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:14:24.114991 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: COMMIT
+[0m22:14:24.115399 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: COMMIT
+[0m22:14:24.115768 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pr_details: COMMIT
+[0m22:14:24.116100 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+alter table "pr_risk_pipeline"."public"."dim_date__dbt_tmp" rename to "dim_date"
+[0m22:14:24.117245 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.118698 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: COMMIT
+[0m22:14:24.119030 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:14:24.119384 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: COMMIT
+[0m22:14:24.122020 [debug] [Thread-3 (]: SQL status: COMMIT in 0.006 seconds
+[0m22:14:24.122397 [debug] [Thread-2 (]: SQL status: COMMIT in 0.006 seconds
+[0m22:14:24.127127 [debug] [Thread-3 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_issues__dbt_backup"
+[0m22:14:24.127493 [debug] [Thread-1 (]: SQL status: COMMIT in 0.008 seconds
+[0m22:14:24.128035 [debug] [Thread-4 (]: SQL status: COMMIT in 0.011 seconds
+[0m22:14:24.129687 [debug] [Thread-2 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_commits__dbt_backup"
+[0m22:14:24.133880 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.stg_issues"
+[0m22:14:24.135651 [debug] [Thread-1 (]: Applying DROP to: "pr_risk_pipeline"."public"."dim_date__dbt_backup"
+[0m22:14:24.137079 [debug] [Thread-4 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_pr_details__dbt_backup"
+[0m22:14:24.137956 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_commits"
+[0m22:14:24.138357 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_issues"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_issues__dbt_backup" cascade
+[0m22:14:24.140704 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_date"
+[0m22:14:24.141397 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pr_details"
+[0m22:14:24.141754 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_commits"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_commits__dbt_backup" cascade
+[0m22:14:24.142152 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_date"} */
+drop table if exists "pr_risk_pipeline"."public"."dim_date__dbt_backup" cascade
+[0m22:14:24.142537 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pr_details: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pr_details"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_pr_details__dbt_backup" cascade
+[0m22:14:24.145146 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.002 seconds
+[0m22:14:24.147465 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pr_details: Close
+[0m22:14:24.147865 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.005 seconds
+[0m22:14:24.148299 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.006 seconds
+[0m22:14:24.148765 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.006 seconds
+[0m22:14:24.150026 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_commits: Close
+[0m22:14:24.152237 [debug] [Thread-3 (]: On model.pr_risk_dbt.stg_issues: Close
+[0m22:14:24.153516 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_date: Close
+[0m22:14:24.155195 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755F4A990>]}
+[0m22:14:24.155633 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755F82410>]}
+[0m22:14:24.156519 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E757383C50>]}
+[0m22:14:24.156199 [info ] [Thread-4 (]: 4 of 10 OK created sql view model public.stg_pr_details ........................ [[32mCREATE VIEW[0m in 0.17s]
+[0m22:14:24.157018 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7544677F0>]}
+[0m22:14:24.157563 [info ] [Thread-2 (]: 2 of 10 OK created sql view model public.stg_commits ........................... [[32mCREATE VIEW[0m in 0.18s]
+[0m22:14:24.158632 [debug] [Thread-4 (]: Finished running node model.pr_risk_dbt.stg_pr_details
+[0m22:14:24.158042 [info ] [Thread-3 (]: 3 of 10 OK created sql view model public.stg_issues ............................ [[32mCREATE VIEW[0m in 0.18s]
+[0m22:14:24.159836 [debug] [Thread-2 (]: Finished running node model.pr_risk_dbt.stg_commits
+[0m22:14:24.159167 [info ] [Thread-1 (]: 1 of 10 OK created sql table model public.dim_date ............................. [[32mSELECT 6458[0m in 0.18s]
+[0m22:14:24.160346 [debug] [Thread-4 (]: Began running node model.pr_risk_dbt.stg_pull_requests
+[0m22:14:24.160889 [debug] [Thread-3 (]: Finished running node model.pr_risk_dbt.stg_issues
+[0m22:14:24.161262 [debug] [Thread-2 (]: Began running node model.pr_risk_dbt.stg_reviews
+[0m22:14:24.161780 [debug] [Thread-1 (]: Finished running node model.pr_risk_dbt.dim_date
+[0m22:14:24.162221 [info ] [Thread-4 (]: 5 of 10 START sql view model public.stg_pull_requests .......................... [RUN]
+[0m22:14:24.162787 [info ] [Thread-2 (]: 6 of 10 START sql view model public.stg_reviews ................................ [RUN]
+[0m22:14:24.163618 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_pr_details, now model.pr_risk_dbt.stg_pull_requests)
+[0m22:14:24.164082 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_commits, now model.pr_risk_dbt.stg_reviews)
+[0m22:14:24.164469 [debug] [Thread-4 (]: Began compiling node model.pr_risk_dbt.stg_pull_requests
+[0m22:14:24.164845 [debug] [Thread-2 (]: Began compiling node model.pr_risk_dbt.stg_reviews
+[0m22:14:24.166634 [debug] [Thread-4 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.168449 [debug] [Thread-2 (]: Writing injected SQL for node "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.169620 [debug] [Thread-4 (]: Began executing node model.pr_risk_dbt.stg_pull_requests
+[0m22:14:24.170020 [debug] [Thread-2 (]: Began executing node model.pr_risk_dbt.stg_reviews
+[0m22:14:24.172822 [debug] [Thread-4 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.175361 [debug] [Thread-2 (]: Writing runtime sql for node "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.176628 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.177041 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.177394 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+
+  create view "pr_risk_pipeline"."public"."stg_pull_requests__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    pr_number,
+    title,
+    state,
+    user_login as author,
+    created_at::timestamp as created_at,
+    updated_at::timestamp as updated_at,
+    closed_at::timestamp as closed_at,
+    merged_at::timestamp as merged_at,
+    draft,
+    html_url
+from "pr_risk_pipeline"."public"."raw_pull_requests"
+  );
+[0m22:14:24.177801 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+
+  create view "pr_risk_pipeline"."public"."stg_reviews__dbt_tmp"
+    
+    
+  as (
+    select
+    repo,
+    pr_number,
+    review_id,
+    reviewer_login,
+    state,
+    submitted_at::timestamp as submitted_at,
+    html_url
+from "pr_risk_pipeline"."public"."raw_reviews"
+  );
+[0m22:14:24.178166 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:14:24.178513 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m22:14:24.193174 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.014 seconds
+[0m22:14:24.193695 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.016 seconds
+[0m22:14:24.196687 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.198817 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.199189 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+alter table "pr_risk_pipeline"."public"."stg_reviews" rename to "stg_reviews__dbt_backup"
+[0m22:14:24.199578 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."stg_pull_requests" rename to "stg_pull_requests__dbt_backup"
+[0m22:14:24.200913 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.201309 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.203043 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.204999 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.205424 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."stg_pull_requests__dbt_tmp" rename to "stg_pull_requests"
+[0m22:14:24.205819 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+alter table "pr_risk_pipeline"."public"."stg_reviews__dbt_tmp" rename to "stg_reviews"
+[0m22:14:24.206798 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.207136 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.208854 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: COMMIT
+[0m22:14:24.210414 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: COMMIT
+[0m22:14:24.210847 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.211298 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.211696 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: COMMIT
+[0m22:14:24.212103 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: COMMIT
+[0m22:14:24.214193 [debug] [Thread-4 (]: SQL status: COMMIT in 0.002 seconds
+[0m22:14:24.215943 [debug] [Thread-4 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_pull_requests__dbt_backup"
+[0m22:14:24.216288 [debug] [Thread-2 (]: SQL status: COMMIT in 0.004 seconds
+[0m22:14:24.216938 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.stg_pull_requests"
+[0m22:14:24.218527 [debug] [Thread-2 (]: Applying DROP to: "pr_risk_pipeline"."public"."stg_reviews__dbt_backup"
+[0m22:14:24.218901 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_pull_requests"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_pull_requests__dbt_backup" cascade
+[0m22:14:24.220024 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.stg_reviews"
+[0m22:14:24.220426 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.stg_reviews"} */
+drop view if exists "pr_risk_pipeline"."public"."stg_reviews__dbt_backup" cascade
+[0m22:14:24.222140 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.002 seconds
+[0m22:14:24.223389 [debug] [Thread-4 (]: On model.pr_risk_dbt.stg_pull_requests: Close
+[0m22:14:24.223724 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.003 seconds
+[0m22:14:24.225057 [debug] [Thread-2 (]: On model.pr_risk_dbt.stg_reviews: Close
+[0m22:14:24.225536 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755F6B1C0>]}
+[0m22:14:24.226737 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7572D5A90>]}
+[0m22:14:24.226268 [info ] [Thread-4 (]: 5 of 10 OK created sql view model public.stg_pull_requests ..................... [[32mCREATE VIEW[0m in 0.06s]
+[0m22:14:24.227952 [debug] [Thread-4 (]: Finished running node model.pr_risk_dbt.stg_pull_requests
+[0m22:14:24.227462 [info ] [Thread-2 (]: 6 of 10 OK created sql view model public.stg_reviews ........................... [[32mCREATE VIEW[0m in 0.06s]
+[0m22:14:24.228760 [debug] [Thread-2 (]: Finished running node model.pr_risk_dbt.stg_reviews
+[0m22:14:24.229152 [debug] [Thread-3 (]: Began running node model.pr_risk_dbt.dim_repo
+[0m22:14:24.230007 [debug] [Thread-1 (]: Began running node model.pr_risk_dbt.dim_contributor
+[0m22:14:24.229677 [info ] [Thread-3 (]: 7 of 10 START sql table model public.dim_repo .................................. [RUN]
+[0m22:14:24.230960 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_issues, now model.pr_risk_dbt.dim_repo)
+[0m22:14:24.230583 [info ] [Thread-1 (]: 8 of 10 START sql table model public.dim_contributor ........................... [RUN]
+[0m22:14:24.231475 [debug] [Thread-3 (]: Began compiling node model.pr_risk_dbt.dim_repo
+[0m22:14:24.231920 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.dim_date, now model.pr_risk_dbt.dim_contributor)
+[0m22:14:24.233555 [debug] [Thread-3 (]: Writing injected SQL for node "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.233966 [debug] [Thread-1 (]: Began compiling node model.pr_risk_dbt.dim_contributor
+[0m22:14:24.236613 [debug] [Thread-1 (]: Writing injected SQL for node "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.237732 [debug] [Thread-3 (]: Began executing node model.pr_risk_dbt.dim_repo
+[0m22:14:24.238140 [debug] [Thread-1 (]: Began executing node model.pr_risk_dbt.dim_contributor
+[0m22:14:24.241120 [debug] [Thread-3 (]: Writing runtime sql for node "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.243882 [debug] [Thread-1 (]: Writing runtime sql for node "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.245193 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.245606 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.246008 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."dim_contributor__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with all_contributors as (
+    select author as login from "pr_risk_pipeline"."public"."stg_pull_requests" where author is not null
+    union
+    select author_login as login from "pr_risk_pipeline"."public"."stg_commits" where author_login is not null
+    union
+    select reviewer_login as login from "pr_risk_pipeline"."public"."stg_reviews" where reviewer_login is not null
+    union
+    select author as login from "pr_risk_pipeline"."public"."stg_issues" where author is not null
+),
+
+distinct_contributors as (
+    select distinct login
+    from all_contributors
+)
+
+select
+    row_number() over (order by login) as contributor_key,
+    login,
+    case when login ilike '%[bot]%' then true else false end as is_bot
+from distinct_contributors
+  );
+  
+[0m22:14:24.246405 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."dim_repo__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with repos as (
+    select distinct repo
+    from "pr_risk_pipeline"."public"."stg_pull_requests"
+)
+
+select
+    row_number() over (order by repo) as repo_key,
+    repo,
+    split_part(repo, '/', 1) as repo_owner,
+    split_part(repo, '/', 2) as repo_name
+from repos
+  );
+  
+[0m22:14:24.246778 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:14:24.247136 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:14:24.267355 [debug] [Thread-3 (]: SQL status: SELECT 3 in 0.020 seconds
+[0m22:14:24.270219 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.270566 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+alter table "pr_risk_pipeline"."public"."dim_repo" rename to "dim_repo__dbt_backup"
+[0m22:14:24.271799 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.273524 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.273843 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+alter table "pr_risk_pipeline"."public"."dim_repo__dbt_tmp" rename to "dim_repo"
+[0m22:14:24.274771 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.276242 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: COMMIT
+[0m22:14:24.276575 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.276872 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: COMMIT
+[0m22:14:24.278492 [debug] [Thread-3 (]: SQL status: COMMIT in 0.001 seconds
+[0m22:14:24.279882 [debug] [Thread-3 (]: Applying DROP to: "pr_risk_pipeline"."public"."dim_repo__dbt_backup"
+[0m22:14:24.280553 [debug] [Thread-3 (]: Using postgres connection "model.pr_risk_dbt.dim_repo"
+[0m22:14:24.280862 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_repo"} */
+drop table if exists "pr_risk_pipeline"."public"."dim_repo__dbt_backup" cascade
+[0m22:14:24.283397 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.002 seconds
+[0m22:14:24.284572 [debug] [Thread-3 (]: On model.pr_risk_dbt.dim_repo: Close
+[0m22:14:24.285178 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7572439B0>]}
+[0m22:14:24.285953 [info ] [Thread-3 (]: 7 of 10 OK created sql table model public.dim_repo ............................. [[32mSELECT 3[0m in 0.05s]
+[0m22:14:24.286664 [debug] [Thread-3 (]: Finished running node model.pr_risk_dbt.dim_repo
+[0m22:14:24.334908 [debug] [Thread-1 (]: SQL status: SELECT 12416 in 0.088 seconds
+[0m22:14:24.337394 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.337742 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+alter table "pr_risk_pipeline"."public"."dim_contributor" rename to "dim_contributor__dbt_backup"
+[0m22:14:24.338919 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.340742 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.341061 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+alter table "pr_risk_pipeline"."public"."dim_contributor__dbt_tmp" rename to "dim_contributor"
+[0m22:14:24.342054 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.343505 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: COMMIT
+[0m22:14:24.343920 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.344221 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: COMMIT
+[0m22:14:24.350498 [debug] [Thread-1 (]: SQL status: COMMIT in 0.006 seconds
+[0m22:14:24.352326 [debug] [Thread-1 (]: Applying DROP to: "pr_risk_pipeline"."public"."dim_contributor__dbt_backup"
+[0m22:14:24.353152 [debug] [Thread-1 (]: Using postgres connection "model.pr_risk_dbt.dim_contributor"
+[0m22:14:24.353485 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.dim_contributor"} */
+drop table if exists "pr_risk_pipeline"."public"."dim_contributor__dbt_backup" cascade
+[0m22:14:24.356685 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m22:14:24.357972 [debug] [Thread-1 (]: On model.pr_risk_dbt.dim_contributor: Close
+[0m22:14:24.358651 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E757243AD0>]}
+[0m22:14:24.359473 [info ] [Thread-1 (]: 8 of 10 OK created sql table model public.dim_contributor ...................... [[32mSELECT 12416[0m in 0.13s]
+[0m22:14:24.360311 [debug] [Thread-1 (]: Finished running node model.pr_risk_dbt.dim_contributor
+[0m22:14:24.361007 [debug] [Thread-2 (]: Began running node model.pr_risk_dbt.fact_pull_requests
+[0m22:14:24.361446 [debug] [Thread-4 (]: Began running node model.pr_risk_dbt.fact_commits
+[0m22:14:24.361926 [info ] [Thread-2 (]: 10 of 10 START sql table model public.fact_pull_requests ....................... [RUN]
+[0m22:14:24.362508 [info ] [Thread-4 (]: 9 of 10 START sql table model public.fact_commits .............................. [RUN]
+[0m22:14:24.363132 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_reviews, now model.pr_risk_dbt.fact_pull_requests)
+[0m22:14:24.363577 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.pr_risk_dbt.stg_pull_requests, now model.pr_risk_dbt.fact_commits)
+[0m22:14:24.363987 [debug] [Thread-2 (]: Began compiling node model.pr_risk_dbt.fact_pull_requests
+[0m22:14:24.364383 [debug] [Thread-4 (]: Began compiling node model.pr_risk_dbt.fact_commits
+[0m22:14:24.367667 [debug] [Thread-2 (]: Writing injected SQL for node "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.369950 [debug] [Thread-4 (]: Writing injected SQL for node "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.371260 [debug] [Thread-4 (]: Began executing node model.pr_risk_dbt.fact_commits
+[0m22:14:24.371714 [debug] [Thread-2 (]: Began executing node model.pr_risk_dbt.fact_pull_requests
+[0m22:14:24.374497 [debug] [Thread-4 (]: Writing runtime sql for node "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.377250 [debug] [Thread-2 (]: Writing runtime sql for node "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.378546 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.378987 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.379492 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."fact_pull_requests__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with pr as (
+    select * from "pr_risk_pipeline"."public"."stg_pull_requests"
+),
+
+pr_details as (
+    select * from "pr_risk_pipeline"."public"."stg_pr_details"
+),
+
+repo_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_repo"
+),
+
+contributor_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_contributor"
+),
+
+date_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_date"
+)
+
+select
+    pr.repo,
+    pr.pr_number,
+    repo_dim.repo_key,
+    contributor_dim.contributor_key as author_key,
+    date_dim.date_key as created_date_key,
+    pr.title,
+    pr.state,
+    pr.draft,
+    pr.created_at,
+    pr.updated_at,
+    pr.closed_at,
+    pr.merged_at,
+    case when pr.merged_at is not null then true else false end as was_merged,
+    case
+        when pr.merged_at is not null
+        then extract(epoch from (pr.merged_at - pr.created_at)) / 3600.0
+        else null
+    end as hours_to_merge,
+    case
+        when pr.closed_at is not null and pr.merged_at is null
+        then extract(epoch from (pr.closed_at - pr.created_at)) / 3600.0
+        else null
+    end as hours_to_close_without_merge,
+    pr_details.additions,
+    pr_details.deletions,
+    pr_details.changed_files,
+    pr_details.total_lines_changed,
+    pr_details.comments,
+    pr_details.review_comments,
+    pr_details.commits_count,
+    pr.html_url
+from pr
+left join pr_details on pr.repo = pr_details.repo and pr.pr_number = pr_details.pr_number
+left join repo_dim on pr.repo = repo_dim.repo
+left join contributor_dim on pr.author = contributor_dim.login
+left join date_dim on pr.created_at::date = date_dim.date_day
+  );
+  
+[0m22:14:24.379954 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+
+  
+    
+
+  create  table "pr_risk_pipeline"."public"."fact_commits__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with commits as (
+    select * from "pr_risk_pipeline"."public"."stg_commits"
+),
+
+repo_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_repo"
+),
+
+contributor_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_contributor"
+),
+
+date_dim as (
+    select * from "pr_risk_pipeline"."public"."dim_date"
+)
+
+select
+    commits.repo,
+    commits.sha,
+    repo_dim.repo_key,
+    contributor_dim.contributor_key as author_key,
+    date_dim.date_key as commit_date_key,
+    commits.author_name,
+    commits.commit_date,
+    commits.message,
+    commits.html_url
+from commits
+left join repo_dim on commits.repo = repo_dim.repo
+left join contributor_dim on commits.author_login = contributor_dim.login
+left join date_dim on commits.commit_date::date = date_dim.date_day
+  );
+  
+[0m22:14:24.380371 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m22:14:24.380727 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:14:24.596545 [debug] [Thread-2 (]: SQL status: SELECT 12301 in 0.216 seconds
+[0m22:14:24.599026 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.599507 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."fact_pull_requests" rename to "fact_pull_requests__dbt_backup"
+[0m22:14:24.600710 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.603117 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.603537 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+alter table "pr_risk_pipeline"."public"."fact_pull_requests__dbt_tmp" rename to "fact_pull_requests"
+[0m22:14:24.604518 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.605965 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: COMMIT
+[0m22:14:24.606310 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.606608 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: COMMIT
+[0m22:14:24.618154 [debug] [Thread-2 (]: SQL status: COMMIT in 0.011 seconds
+[0m22:14:24.619747 [debug] [Thread-2 (]: Applying DROP to: "pr_risk_pipeline"."public"."fact_pull_requests__dbt_backup"
+[0m22:14:24.620448 [debug] [Thread-2 (]: Using postgres connection "model.pr_risk_dbt.fact_pull_requests"
+[0m22:14:24.620794 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_pull_requests"} */
+drop table if exists "pr_risk_pipeline"."public"."fact_pull_requests__dbt_backup" cascade
+[0m22:14:24.626752 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.006 seconds
+[0m22:14:24.628057 [debug] [Thread-2 (]: On model.pr_risk_dbt.fact_pull_requests: Close
+[0m22:14:24.628757 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E757242BD0>]}
+[0m22:14:24.629457 [info ] [Thread-2 (]: 10 of 10 OK created sql table model public.fact_pull_requests .................. [[32mSELECT 12301[0m in 0.27s]
+[0m22:14:24.630139 [debug] [Thread-2 (]: Finished running node model.pr_risk_dbt.fact_pull_requests
+[0m22:14:24.868612 [debug] [Thread-4 (]: SQL status: SELECT 19763 in 0.488 seconds
+[0m22:14:24.871263 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.871715 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+alter table "pr_risk_pipeline"."public"."fact_commits" rename to "fact_commits__dbt_backup"
+[0m22:14:24.872890 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.874773 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.875106 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+alter table "pr_risk_pipeline"."public"."fact_commits__dbt_tmp" rename to "fact_commits"
+[0m22:14:24.876107 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m22:14:24.877614 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: COMMIT
+[0m22:14:24.877950 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.878260 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: COMMIT
+[0m22:14:24.898275 [debug] [Thread-4 (]: SQL status: COMMIT in 0.020 seconds
+[0m22:14:24.900006 [debug] [Thread-4 (]: Applying DROP to: "pr_risk_pipeline"."public"."fact_commits__dbt_backup"
+[0m22:14:24.900780 [debug] [Thread-4 (]: Using postgres connection "model.pr_risk_dbt.fact_commits"
+[0m22:14:24.901120 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "pr_risk_dbt", "target_name": "dev", "node_id": "model.pr_risk_dbt.fact_commits"} */
+drop table if exists "pr_risk_pipeline"."public"."fact_commits__dbt_backup" cascade
+[0m22:14:24.904480 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m22:14:24.905836 [debug] [Thread-4 (]: On model.pr_risk_dbt.fact_commits: Close
+[0m22:14:24.906585 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43345f36-4b7e-4d6f-a447-d92f692540d3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E75738DCD0>]}
+[0m22:14:24.907268 [info ] [Thread-4 (]: 9 of 10 OK created sql table model public.fact_commits ......................... [[32mSELECT 19763[0m in 0.54s]
+[0m22:14:24.907939 [debug] [Thread-4 (]: Finished running node model.pr_risk_dbt.fact_commits
+[0m22:14:24.909284 [debug] [MainThread]: On master: COMMIT
+[0m22:14:24.909600 [debug] [MainThread]: Using postgres connection "master"
+[0m22:14:24.909882 [debug] [MainThread]: On master: COMMIT
+[0m22:14:24.910129 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m22:14:24.921149 [debug] [MainThread]: SQL status: COMMIT in 0.011 seconds
+[0m22:14:24.921609 [debug] [MainThread]: On master: Close
+[0m22:14:24.922094 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m22:14:24.922438 [debug] [MainThread]: Connection 'list_pr_risk_pipeline' was properly closed.
+[0m22:14:24.922684 [debug] [MainThread]: Connection 'list_pr_risk_pipeline_public' was properly closed.
+[0m22:14:24.922943 [debug] [MainThread]: Connection 'model.pr_risk_dbt.dim_contributor' was properly closed.
+[0m22:14:24.923167 [debug] [MainThread]: Connection 'model.pr_risk_dbt.dim_repo' was properly closed.
+[0m22:14:24.923483 [debug] [MainThread]: Connection 'model.pr_risk_dbt.fact_commits' was properly closed.
+[0m22:14:24.923714 [debug] [MainThread]: Connection 'model.pr_risk_dbt.fact_pull_requests' was properly closed.
+[0m22:14:24.924099 [info ] [MainThread]: 
+[0m22:14:24.924498 [info ] [MainThread]: Finished running 5 table models, 5 view models in 0 hours 0 minutes and 1.16 seconds (1.16s).
+[0m22:14:24.926228 [debug] [MainThread]: Command end result
+[0m22:14:24.970627 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\manifest.json
+[0m22:14:24.975611 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\semantic_manifest.json
+[0m22:14:24.980735 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\osi_document.json
+[0m22:14:24.987642 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\SRI RENGANATHAN\Desktop\pr-risk-network-pipeline\pr_risk_dbt\target\run_results.json
+[0m22:14:24.987963 [info ] [MainThread]: 
+[0m22:14:24.988478 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m22:14:24.988844 [info ] [MainThread]: 
+[0m22:14:24.989263 [info ] [MainThread]: Done. PASS=10 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=10
+[0m22:14:24.990509 [debug] [MainThread]: Command `dbt run` succeeded at 22:14:24.990385 after 2.77 seconds
+[0m22:14:24.990895 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E7558A9DF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E75540FF50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E755FA0AD0>]}
+[0m22:14:24.991255 [debug] [MainThread]: Flushing usage events
+[0m22:14:25.968596 [debug] [MainThread]: An error was encountered while trying to flush usage events

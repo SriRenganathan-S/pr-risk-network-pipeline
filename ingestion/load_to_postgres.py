@@ -2,7 +2,7 @@ import json
 import os
 import glob
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -115,6 +115,22 @@ def flatten_issues(repo, data):
     return pd.DataFrame(rows)
 
 
+def flatten_pr_details(repo, data):
+    rows = []
+    for detail in data:
+        rows.append({
+            "repo": detail.get("repo"),
+            "pr_number": detail.get("pr_number"),
+            "additions": detail.get("additions"),
+            "deletions": detail.get("deletions"),
+            "changed_files": detail.get("changed_files"),
+            "comments": detail.get("comments"),
+            "review_comments": detail.get("review_comments"),
+            "commits_count": detail.get("commits"),
+        })
+    return pd.DataFrame(rows)
+
+
 def load_and_save(folder, table_name, flatten_func):
     print(f"\nProcessing {table_name}...")
     all_dfs = []
@@ -129,6 +145,15 @@ def load_and_save(folder, table_name, flatten_func):
         return
 
     combined_df = pd.concat(all_dfs, ignore_index=True)
+
+    # Drop with CASCADE first, since dbt views (stg_*) depend on these raw
+    # tables - a plain DROP TABLE (which pandas does internally) fails if
+    # anything depends on it. CASCADE removes the dependent views too;
+    # we rebuild them by running `dbt run` again afterward.
+    with engine.connect() as conn:
+        conn.execute(text(f'DROP TABLE IF EXISTS "{table_name}" CASCADE'))
+        conn.commit()
+
     combined_df.to_sql(table_name, engine, if_exists="replace", index=False)
     print(f"  Loaded {len(combined_df)} total rows into staging table '{table_name}'")
 
@@ -138,6 +163,7 @@ def main():
     load_and_save("commits", "raw_commits", flatten_commits)
     load_and_save("reviews", "raw_reviews", flatten_reviews)
     load_and_save("issues", "raw_issues", flatten_issues)
+    load_and_save("pr_details", "raw_pr_details", flatten_pr_details)
     print("\nAll raw tables loaded successfully.")
 
 
