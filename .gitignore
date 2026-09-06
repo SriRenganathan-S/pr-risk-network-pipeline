@@ -18,9 +18,10 @@ airflow/airflow.cfg
 airflow/webserver_config.py
 
 # dbt
-dbt/devflow/target/
-dbt/devflow/dbt_packages/
-dbt/devflow/logs/
+pr_risk_dbt/target/
+pr_risk_dbt/dbt_packages/
+pr_risk_dbt/logs/
+logs/
 
 # Data files (raw pulled data shouldn't be committed - too large, and regenerable)
 data/
