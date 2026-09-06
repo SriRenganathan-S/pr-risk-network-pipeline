@@ -15,56 +15,61 @@ engine = create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}
 
 
 def load_pr_features():
-    """
-    Pull PR data plus engineered features that could predict merge risk,
-    now including PR size and engagement signals from GitHub's PR detail endpoint.
-    """
     query = """
+        with pr_with_author_history as (
+            select
+                f.*,
+                c.is_bot as author_is_bot,
+                c.login as author_login,
+                row_number() over (
+                    partition by f.repo, c.login
+                    order by f.created_at
+                ) as author_pr_sequence_in_repo
+            from fact_pull_requests f
+            left join dim_contributor c on f.author_key = c.contributor_key
+            where f.created_at is not null
+        )
         select
-            f.repo,
-            f.pr_number,
-            f.title,
-            f.draft,
-            f.created_at,
-            f.was_merged,
-            f.hours_to_merge,
-            f.additions,
-            f.deletions,
-            f.changed_files,
-            f.total_lines_changed,
-            f.comments,
-            f.review_comments,
-            f.commits_count,
-            c.is_bot as author_is_bot,
-            extract(dow from f.created_at) as created_day_of_week,
-            extract(hour from f.created_at) as created_hour,
-            length(f.title) as title_length
-        from fact_pull_requests f
-        left join dim_contributor c on f.author_key = c.contributor_key
-        where f.created_at is not null
+            repo,
+            pr_number,
+            title,
+            draft,
+            created_at,
+            was_merged,
+            hours_to_merge,
+            additions,
+            deletions,
+            changed_files,
+            total_lines_changed,
+            comments,
+            review_comments,
+            commits_count,
+            author_is_bot,
+            extract(dow from created_at) as created_day_of_week,
+            extract(hour from created_at) as created_hour,
+            length(title) as title_length,
+            case when author_pr_sequence_in_repo = 1 then 1 else 0 end as is_first_pr_by_author
+        from pr_with_author_history
     """
     df = pd.read_sql(query, engine)
     return df
 
 
 def engineer_features(df):
-    """Turn raw columns into model-ready features."""
     df = df.copy()
 
-    # Target: did this PR get merged within 48 hours?
-    df["merged_fast"] = (
-        (df["was_merged"] == True) & (df["hours_to_merge"] <= 48)
-    ).astype(int)
+    df["merged_fast"] = ((df["was_merged"] == True) & (df["hours_to_merge"] <= 48)).astype(int)
 
     df["is_draft"] = df["draft"].fillna(False).astype(int)
     df["author_is_bot"] = df["author_is_bot"].fillna(False).astype(int)
     df["is_weekend"] = df["created_day_of_week"].isin([0, 6]).astype(int)
+    df["is_business_hours"] = df["created_hour"].between(9, 17).astype(int)
 
-    # Fill missing PR size/engagement metrics with 0 (a small number of PRs
-    # were skipped during ingestion due to a rate-limit blip)
     for col in ["additions", "deletions", "changed_files", "total_lines_changed",
                 "comments", "review_comments", "commits_count"]:
         df[col] = df[col].fillna(0)
+
+    df["commits_per_file"] = df["commits_count"] / df["changed_files"].replace(0, 1)
 
     repo_dummies = pd.get_dummies(df["repo"], prefix="repo")
     df = pd.concat([df, repo_dummies], axis=1)
@@ -73,13 +78,15 @@ def engineer_features(df):
         "is_draft",
         "author_is_bot",
         "is_weekend",
-        "created_hour",
+        "is_business_hours",
         "title_length",
         "changed_files",
         "total_lines_changed",
         "comments",
         "review_comments",
         "commits_count",
+        "commits_per_file",
+        "is_first_pr_by_author",
     ] + list(repo_dummies.columns)
 
     return df, feature_cols
