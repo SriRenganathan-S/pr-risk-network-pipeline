@@ -29,12 +29,8 @@ def main():
     )
     print(f"\nTrain set: {len(X_train)} rows | Test set: {len(X_test)} rows")
 
-    # Gradient Boosting often outperforms Random Forest on tabular data like this,
-    # since it builds trees sequentially, each correcting the previous one's errors.
     base_model = GradientBoostingClassifier(random_state=42)
 
-    # Light grid search over a few reasonable values - legitimate tuning,
-    # not cherry-picking on the test set (this only touches training data via CV).
     param_grid = {
         "n_estimators": [100, 200],
         "max_depth": [3, 4, 5],
