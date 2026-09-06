@@ -134,11 +134,11 @@ def load_and_save(folder, table_name, flatten_func):
 
 
 def main():
-    load_and_save("pull_requests", "stg_pull_requests", flatten_pull_requests)
-    load_and_save("commits", "stg_commits", flatten_commits)
-    load_and_save("reviews", "stg_reviews", flatten_reviews)
-    load_and_save("issues", "stg_issues", flatten_issues)
-    print("\nAll staging tables loaded successfully.")
+    load_and_save("pull_requests", "raw_pull_requests", flatten_pull_requests)
+    load_and_save("commits", "raw_commits", flatten_commits)
+    load_and_save("reviews", "raw_reviews", flatten_reviews)
+    load_and_save("issues", "raw_issues", flatten_issues)
+    print("\nAll raw tables loaded successfully.")
 
 
 if __name__ == "__main__":
