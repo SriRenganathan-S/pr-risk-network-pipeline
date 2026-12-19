@@ -1,0 +1,190 @@
+{
+  "seed": 42,
+  "target": "merged_within_48h",
+  "n_prs_used": 12131,
+  "excluded_open_prs": 170,
+  "train_size": 9704,
+  "test_size": 2427,
+  "train_date_range": [
+    "2010-09-01 03:05:43+00:00",
+    "2025-06-03 23:39:02+00:00"
+  ],
+  "test_date_range": [
+    "2025-06-04 02:24:04+00:00",
+    "2026-09-05 02:10:39+00:00"
+  ],
+  "class_balance": {
+    "0": 0.6674635232050119,
+    "1": 0.33253647679498805
+  },
+  "feature_cols": [
+    "is_draft",
+    "title_length",
+    "log_additions",
+    "log_deletions",
+    "log_changed_files",
+    "log_total_lines_changed",
+    "created_day_of_week",
+    "created_hour",
+    "is_weekend",
+    "author_is_bot",
+    "author_prior_pr_count_in_repo",
+    "author_prior_merge_rate",
+    "is_first_pr",
+    "repo_pallets/flask",
+    "repo_psf/requests",
+    "repo_tiangolo/fastapi"
+  ],
+  "models": {
+    "majority_baseline": {
+      "accuracy": 0.6880922950144212,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3119077049855789,
+      "brier_score": 0.3119077049855789,
+      "confusion_matrix": [
+        [
+          1670,
+          0
+        ],
+        [
+          757,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "accuracy": 0.8693860733415739,
+      "precision": 0.7729528535980149,
+      "recall": 0.8229854689564069,
+      "f1": 0.7971849008317339,
+      "roc_auc": 0.9240019300896225,
+      "pr_auc": 0.8477359758800914,
+      "brier_score": 0.1069904660836609,
+      "confusion_matrix": [
+        [
+          1487,
+          183
+        ],
+        [
+          134,
+          623
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "accuracy": 0.8603213844252163,
+      "precision": 0.8296529968454258,
+      "recall": 0.6948480845442536,
+      "f1": 0.7562904385334291,
+      "roc_auc": 0.8983558642292694,
+      "pr_auc": 0.8101146176652908,
+      "brier_score": 0.11601281308718009,
+      "confusion_matrix": [
+        [
+          1562,
+          108
+        ],
+        [
+          231,
+          526
+        ]
+      ],
+      "bootstrap_ci_95": {
+        "accuracy": [
+          0.8463020189534405,
+          0.8739184177997528
+        ],
+        "roc_auc": [
+          0.8843238938733186,
+          0.9113441457414105
+        ]
+      }
+    },
+    "leaky_comparison": {
+      "accuracy": 0.7836835599505563,
+      "precision": 0.7871287128712872,
+      "recall": 0.4200792602377807,
+      "f1": 0.5478036175710594,
+      "roc_auc": 0.8807544751975572,
+      "pr_auc": 0.7496993648168082,
+      "brier_score": 0.13696745780162112,
+      "confusion_matrix": [
+        [
+          1584,
+          86
+        ],
+        [
+          439,
+          318
+        ]
+      ]
+    }
+  },
+  "best_params": {
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "n_estimators": 100
+  },
+  "per_repo_metrics": {
+    "pallets/flask": {
+      "accuracy": 0.9789915966386554,
+      "precision": 0.8095238095238095,
+      "recall": 0.9444444444444444,
+      "f1": 0.8717948717948718,
+      "roc_auc": 0.9810606060606061,
+      "pr_auc": 0.9044153985526404,
+      "brier_score": 0.07981564910298354,
+      "confusion_matrix": [
+        [
+          216,
+          4
+        ],
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    "psf/requests": {
+      "accuracy": 0.9086859688195991,
+      "precision": 0.79,
+      "recall": 0.797979797979798,
+      "f1": 0.7939698492462312,
+      "roc_auc": 0.9281240981240982,
+      "pr_auc": 0.8264925632844352,
+      "brier_score": 0.10819435799449685,
+      "confusion_matrix": [
+        [
+          329,
+          21
+        ],
+        [
+          20,
+          79
+        ]
+      ]
+    },
+    "tiangolo/fastapi": {
+      "accuracy": 0.8316091954022988,
+      "precision": 0.8382066276803118,
+      "recall": 0.671875,
+      "f1": 0.7458803122289679,
+      "roc_auc": 0.9174772727272726,
+      "pr_auc": 0.8535358224418393,
+      "brier_score": 0.12298144030836024,
+      "confusion_matrix": [
+        [
+          1017,
+          83
+        ],
+        [
+          210,
+          430
+        ]
+      ]
+    }
+  }
+}

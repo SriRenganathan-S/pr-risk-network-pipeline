@@ -1,0 +1,5 @@
+{
+  "dbt_run": {"passed": 10, "warned": 0, "failed": 0},
+  "dbt_test": {"passed": 21, "warned": 0, "failed": 0},
+  "docs_generated": true
+}

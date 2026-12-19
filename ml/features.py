@@ -1,100 +1,77 @@
+"""Leakage-safe PR features and target construction."""
 import os
+import numpy as np
 import pandas as pd
 from sqlalchemy import create_engine
 from dotenv import load_dotenv
 
 load_dotenv()
-
+TARGET = "merged_within_48h"
+FORBIDDEN_FEATURES = {"comments", "review_comments", "commits_count", "commits_per_file", "hours_to_merge", "state", "merged_at", "closed_at", "was_merged"}
 DB_USER = os.getenv("WAREHOUSE_USER", "devuser")
 DB_PASSWORD = os.getenv("WAREHOUSE_PASSWORD", "devpassword")
 DB_NAME = os.getenv("WAREHOUSE_DB", "pr_risk_pipeline")
-DB_HOST = "localhost"
-DB_PORT = "5433"
+DB_HOST = os.getenv("WAREHOUSE_HOST", "localhost")
+DB_PORT = os.getenv("WAREHOUSE_PORT", "5433")
 
-engine = create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
-
+def get_engine():
+    return create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
 
 def load_pr_features():
     query = """
-        with pr_with_author_history as (
-            select
-                f.*,
-                c.is_bot as author_is_bot,
-                c.login as author_login,
-                row_number() over (
-                    partition by f.repo, c.login
-                    order by f.created_at
-                ) as author_pr_sequence_in_repo
-            from fact_pull_requests f
-            left join dim_contributor c on f.author_key = c.contributor_key
-            where f.created_at is not null
-        )
-        select
-            repo,
-            pr_number,
-            title,
-            draft,
-            created_at,
-            was_merged,
-            hours_to_merge,
-            additions,
-            deletions,
-            changed_files,
-            total_lines_changed,
-            comments,
-            review_comments,
-            commits_count,
-            author_is_bot,
-            extract(dow from created_at) as created_day_of_week,
-            extract(hour from created_at) as created_hour,
-            length(title) as title_length,
-            case when author_pr_sequence_in_repo = 1 then 1 else 0 end as is_first_pr_by_author
-        from pr_with_author_history
+    select f.repo, f.pr_number, f.title, f.draft, f.created_at, f.state,
+           f.closed_at, f.merged_at, f.was_merged, f.hours_to_merge,
+           f.additions, f.deletions, f.changed_files, f.total_lines_changed,
+           f.comments, f.review_comments, f.commits_count,
+           coalesce(c.is_bot, false) as author_is_bot, c.login as author_login,
+           extract(dow from f.created_at) as created_day_of_week,
+           extract(hour from f.created_at) as created_hour,
+           length(coalesce(f.title, '')) as title_length,
+           coalesce(h.author_prior_pr_count_in_repo, 0) as author_prior_pr_count_in_repo,
+           coalesce(h.author_prior_merge_rate, 0.5) as author_prior_merge_rate
+    from fact_pull_requests f
+    left join dim_contributor c on f.author_key = c.contributor_key
+    left join lateral (
+      select count(*)::int as author_prior_pr_count_in_repo,
+             avg(case when prior.merged_at is not null then 1.0 else 0.0 end) as author_prior_merge_rate
+      from fact_pull_requests prior
+      left join dim_contributor pc on prior.author_key = pc.contributor_key
+      where prior.repo = f.repo and pc.login = c.login and prior.created_at < f.created_at
+        and (prior.merged_at is not null or prior.closed_at is not null)
+    ) h on true
+    where f.created_at is not null order by f.created_at, f.repo, f.pr_number
     """
-    df = pd.read_sql(query, engine)
-    return df
-
+    return pd.read_sql(query, get_engine())
 
 def engineer_features(df):
     df = df.copy()
+    for col in ["created_at", "closed_at", "merged_at"]:
+        if col in df: df[col] = pd.to_datetime(df[col], utc=True, errors="coerce")
+    eligible = df[df["merged_at"].notna() | df["closed_at"].notna()].copy()
+    eligible[TARGET] = ((eligible["merged_at"].notna()) & (eligible["hours_to_merge"] <= 48)).astype(int)
+    eligible["is_draft"] = eligible["draft"].fillna(False).astype(int)
+    eligible["author_is_bot"] = eligible["author_is_bot"].fillna(False).astype(int)
+    eligible["created_day_of_week"] = eligible["created_day_of_week"].fillna(0).astype(int)
+    eligible["created_hour"] = eligible["created_hour"].fillna(0).astype(int)
+    eligible["is_weekend"] = eligible["created_day_of_week"].isin([0, 6]).astype(int)
+    eligible["is_first_pr"] = (eligible["author_prior_pr_count_in_repo"].fillna(0) == 0).astype(int)
+    eligible["author_prior_pr_count_in_repo"] = eligible["author_prior_pr_count_in_repo"].fillna(0)
+    eligible["author_prior_merge_rate"] = eligible["author_prior_merge_rate"].fillna(0.5)
+    for col in ["additions", "deletions", "changed_files", "total_lines_changed", "title_length"]: eligible[col] = eligible[col].fillna(0)
+    for col in ["additions", "deletions", "changed_files", "total_lines_changed"]: eligible[f"log_{col}"] = np.log1p(eligible[col].clip(lower=0))
+    repo_dummies = pd.get_dummies(eligible["repo"], prefix="repo", dtype=int)
+    eligible = pd.concat([eligible, repo_dummies], axis=1)
+    feature_cols = ["is_draft", "title_length", "log_additions", "log_deletions", "log_changed_files", "log_total_lines_changed", "created_day_of_week", "created_hour", "is_weekend", "author_is_bot", "author_prior_pr_count_in_repo", "author_prior_merge_rate", "is_first_pr"] + list(repo_dummies.columns)
+    forbidden = FORBIDDEN_FEATURES.intersection(feature_cols)
+    if forbidden: raise AssertionError(f"Forbidden features present: {sorted(forbidden)}")
+    return eligible, feature_cols
 
-    df["merged_fast"] = ((df["was_merged"] == True) & (df["hours_to_merge"] <= 48)).astype(int)
-
-    df["is_draft"] = df["draft"].fillna(False).astype(int)
-    df["author_is_bot"] = df["author_is_bot"].fillna(False).astype(int)
-    df["is_weekend"] = df["created_day_of_week"].isin([0, 6]).astype(int)
-    df["is_business_hours"] = df["created_hour"].between(9, 17).astype(int)
-
-    for col in ["additions", "deletions", "changed_files", "total_lines_changed",
-                "comments", "review_comments", "commits_count"]:
-        df[col] = df[col].fillna(0)
-
-    df["commits_per_file"] = df["commits_count"] / df["changed_files"].replace(0, 1)
-
-    repo_dummies = pd.get_dummies(df["repo"], prefix="repo")
-    df = pd.concat([df, repo_dummies], axis=1)
-
-    feature_cols = [
-        "is_draft",
-        "author_is_bot",
-        "is_weekend",
-        "is_business_hours",
-        "title_length",
-        "changed_files",
-        "total_lines_changed",
-        "comments",
-        "review_comments",
-        "commits_count",
-        "commits_per_file",
-        "is_first_pr_by_author",
-    ] + list(repo_dummies.columns)
-
-    return df, feature_cols
-
+def time_split(df, test_fraction=0.2):
+    ordered = df.sort_values("created_at").reset_index(drop=True)
+    cut = int(len(ordered) * (1 - test_fraction))
+    return ordered.iloc[:cut].copy(), ordered.iloc[cut:].copy()
 
 if __name__ == "__main__":
-    df = load_pr_features()
-    print(f"Loaded {len(df)} pull requests with features.")
-    df, feature_cols = engineer_features(df)
-    print(f"Feature columns: {feature_cols}")
-    print(f"\nTarget distribution (merged_fast):\n{df['merged_fast'].value_counts()}")
+    raw = load_pr_features(); engineered, cols = engineer_features(raw)
+    print(f"Excluded open PRs: {len(raw) - len(engineered)}")
+    print(f"Eligible PRs: {len(engineered)}; features: {cols}")

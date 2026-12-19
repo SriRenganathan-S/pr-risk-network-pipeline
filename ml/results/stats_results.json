@@ -1,0 +1,16 @@
+{
+  "logit_n": 12131,
+  "km_median_days_by_repo": {
+    "pallets/flask": 2.205613425925926,
+    "psf/requests": 2.1008912037037035,
+    "tiangolo/fastapi": 27.844375
+  },
+  "logrank_p_value": 1.922587299623689e-164,
+  "cox": {
+    "is_first_pr_hazard_ratio": 0.6721461628832456,
+    "ci_lower": 0.6316493164893755,
+    "ci_upper": 0.7152393780612435,
+    "p_value": 5.09458007838264e-36
+  },
+  "limitation": "Closed-unmerged and open PRs are censored; competing risks are not modeled."
+}
