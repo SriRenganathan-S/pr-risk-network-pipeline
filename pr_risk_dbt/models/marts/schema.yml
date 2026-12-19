@@ -1,0 +1,54 @@
+version: 2
+models:
+  - name: dim_repo
+    columns:
+      - name: repo_key
+        tests: [unique, not_null]
+      - name: repo
+        tests: [unique, not_null]
+  - name: dim_contributor
+    description: Deleted GitHub users are retained as nullable relationships in facts.
+    columns:
+      - name: contributor_key
+        tests: [unique, not_null]
+      - name: login
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: date_day
+        tests: [unique, not_null]
+  - name: fact_pull_requests
+    columns:
+      - name: pr_number
+        tests: [not_null]
+      - name: repo
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_repo')
+              field: repo
+      - name: author_key
+        tests:
+          - relationships:
+              to: ref('dim_contributor')
+              field: contributor_key
+              severity: warn
+      - name: created_date_key
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: state
+        tests:
+          - accepted_values:
+              values: ['open', 'closed']
+              severity: warn
+    tests:
+      - unique:
+          column_name: "concat(repo, ':', pr_number)"
+  - name: fact_commits
+    columns:
+      - name: sha
+        tests: [unique, not_null]

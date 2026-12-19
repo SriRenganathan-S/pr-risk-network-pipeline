@@ -11,12 +11,6 @@ venv/
 env/
 *.egg-info/
 
-# Airflow
-airflow/logs/
-airflow/airflow.db
-airflow/airflow.cfg
-airflow/webserver_config.py
-
 # dbt
 pr_risk_dbt/target/
 pr_risk_dbt/dbt_packages/

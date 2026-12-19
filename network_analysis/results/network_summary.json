@@ -1,0 +1,218 @@
+{
+  "psf/requests": {
+    "repo": "psf/requests",
+    "num_contributors": 468,
+    "num_relationships": 623,
+    "top_reviewer_login": "sigmavirus24",
+    "top_reviewer_share": 0.27247191011235955,
+    "reviewers_needed_for_50_percent": 2,
+    "top_reviewers": [
+      [
+        "sigmavirus24",
+        388
+      ],
+      [
+        "nateprewitt",
+        370
+      ],
+      [
+        "Lukasa",
+        261
+      ],
+      [
+        "sethmlarson",
+        117
+      ],
+      [
+        "AaronRobson",
+        16
+      ],
+      [
+        "kennethreitz",
+        15
+      ],
+      [
+        "Pjrich1313",
+        15
+      ],
+      [
+        "recepsirin",
+        13
+      ],
+      [
+        "potiuk",
+        10
+      ],
+      [
+        "BoboTiG",
+        8
+      ]
+    ],
+    "top_betweenness_contributors": [
+      [
+        "nateprewitt",
+        0.04496328496199833
+      ],
+      [
+        "sigmavirus24",
+        0.019552251151078476
+      ],
+      [
+        "Lukasa",
+        0.014924961630717482
+      ],
+      [
+        "sethmlarson",
+        0.004048303939859022
+      ],
+      [
+        "hugovk",
+        0.0029960206229149625
+      ]
+    ]
+  },
+  "pallets/flask": {
+    "repo": "pallets/flask",
+    "num_contributors": 217,
+    "num_relationships": 290,
+    "top_reviewer_login": "davidism",
+    "top_reviewer_share": 0.3327556325823224,
+    "reviewers_needed_for_50_percent": 2,
+    "top_reviewers": [
+      [
+        "davidism",
+        192
+      ],
+      [
+        "ThiefMaster",
+        126
+      ],
+      [
+        "untitaker",
+        42
+      ],
+      [
+        "pgjones",
+        31
+      ],
+      [
+        "jab",
+        19
+      ],
+      [
+        "jeffwidman",
+        16
+      ],
+      [
+        "RonnyPfannschmidt",
+        14
+      ],
+      [
+        "miguelgrinberg",
+        12
+      ],
+      [
+        "recepsirin",
+        7
+      ],
+      [
+        "lepture",
+        5
+      ]
+    ],
+    "top_betweenness_contributors": [
+      [
+        "davidism",
+        0.08446023542922766
+      ],
+      [
+        "pgjones",
+        0.02801464254952627
+      ],
+      [
+        "ThiefMaster",
+        0.02725021533161068
+      ],
+      [
+        "mitsuhiko",
+        0.02037395923054838
+      ],
+      [
+        "jab",
+        0.007127476313522825
+      ]
+    ]
+  },
+  "tiangolo/fastapi": {
+    "repo": "tiangolo/fastapi",
+    "num_contributors": 1746,
+    "num_relationships": 2957,
+    "top_reviewer_login": "YuriiMotov",
+    "top_reviewer_share": 0.07506380423359856,
+    "reviewers_needed_for_50_percent": 10,
+    "top_reviewers": [
+      [
+        "YuriiMotov",
+        500
+      ],
+      [
+        "tiangolo",
+        437
+      ],
+      [
+        "svlandeg",
+        245
+      ],
+      [
+        "Kludex",
+        231
+      ],
+      [
+        "s111d",
+        145
+      ],
+      [
+        "sodaMelon",
+        129
+      ],
+      [
+        "ceb10n",
+        111
+      ],
+      [
+        "hasansezertasan",
+        106
+      ],
+      [
+        "Xewus",
+        102
+      ],
+      [
+        "alejsdev",
+        97
+      ]
+    ],
+    "top_betweenness_contributors": [
+      [
+        "tiangolo",
+        0.09574737892449377
+      ],
+      [
+        "Kludex",
+        0.06619475259150215
+      ],
+      [
+        "YuriiMotov",
+        0.057959339922714966
+      ],
+      [
+        "alv2017",
+        0.020570568597040036
+      ],
+      [
+        "svlandeg",
+        0.013645803212323546
+      ]
+    ]
+  }
+}

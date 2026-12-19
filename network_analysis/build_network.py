@@ -1,6 +1,7 @@
 import os
 import pandas as pd
 import networkx as nx
+import json
 from sqlalchemy import create_engine
 from dotenv import load_dotenv
 
@@ -9,8 +10,8 @@ load_dotenv()
 DB_USER = os.getenv("WAREHOUSE_USER", "devuser")
 DB_PASSWORD = os.getenv("WAREHOUSE_PASSWORD", "devpassword")
 DB_NAME = os.getenv("WAREHOUSE_DB", "pr_risk_pipeline")
-DB_HOST = "localhost"
-DB_PORT = "5433"
+DB_HOST = os.getenv("WAREHOUSE_HOST", "localhost")
+DB_PORT = os.getenv("WAREHOUSE_PORT", "5433")
 
 engine = create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
 
@@ -76,17 +77,25 @@ def analyze_network(G, repo_name):
 
     # Betweenness centrality: who sits "between" other contributors in the
     # review network - removing them would fragment collaboration paths
-    betweenness = nx.betweenness_centrality(G, weight="weight")
+    nx.set_edge_attributes(G, {edge: 1 / data["weight"] for edge, data in G.edges.items()}, "distance")
+    betweenness = nx.betweenness_centrality(G, weight="distance")
     top_betweenness = sorted(betweenness.items(), key=lambda x: x[1], reverse=True)[:5]
 
     print(f"\nTop 5 contributors by betweenness centrality (key connectors):")
     for contributor, score in top_betweenness:
         print(f"  {contributor}: {score:.4f}")
 
-    # Bus factor proxy: what % of all reviews does the top reviewer alone handle?
+    # Reviewer concentration, not a bus-factor claim.
     if top_reviewers:
         top_reviewer_pct = (top_reviewers[0][1] / sum(in_degree.values())) * 100
-        print(f"\nBus factor risk: top reviewer ({top_reviewers[0][0]}) handles "
+        cumulative = 0
+        reviewers_needed = 0
+        for _, count in top_reviewers:
+            cumulative += count
+            reviewers_needed += 1
+            if cumulative >= sum(in_degree.values()) / 2:
+                break
+        print(f"\nTop-reviewer share: top reviewer ({top_reviewers[0][0]}) handles "
               f"{top_reviewer_pct:.1f}% of all reviews in this repo.")
         if top_reviewer_pct > 30:
             print("  -> HIGH CONCENTRATION RISK: this repo is heavily dependent on one reviewer.")
@@ -99,8 +108,11 @@ def analyze_network(G, repo_name):
         "repo": repo_name,
         "num_contributors": G.number_of_nodes(),
         "num_relationships": G.number_of_edges(),
-        "top_reviewers": top_reviewers,
-        "top_betweenness": top_betweenness,
+        "top_reviewer_login": top_reviewers[0][0],
+        "top_reviewer_share": top_reviewer_pct / 100,
+        "reviewers_needed_for_50_percent": reviewers_needed,
+        "top_reviewers": [[login, int(count)] for login, count in top_reviewers],
+        "top_betweenness_contributors": [[login, float(score)] for login, score in top_betweenness],
     }
 
 
@@ -117,6 +129,12 @@ def main():
         result = analyze_network(G, repo)
         if result:
             results.append(result)
+
+    output_dir = os.path.join(os.path.dirname(__file__), "results")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "network_summary.json"), "w", encoding="utf-8") as f:
+        json.dump({item["repo"]: item for item in results}, f, indent=2)
+    print(f"Wrote {output_dir}/network_summary.json")
 
     return results
 

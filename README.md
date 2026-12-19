@@ -1,13 +1,6 @@
-# Predictive PR Risk & Contributor Network Analytics Pipeline
+# Predictive PR Risk & Contributor Network Analytics
 
-An end-to-end data engineering project that ingests real GitHub activity data
-from three popular open-source repositories, models it into a proper analytics
-warehouse, predicts pull request risk using machine learning, analyzes the
-contributor network to uncover collaboration bottlenecks, and exposes insights
-through a natural-language query interface and an interactive dashboard.
-
-**Repos analyzed:** `psf/requests`, `pallets/flask`, `tiangolo/fastapi`
-**Data scale:** 12,301 pull requests, 19,763 commits, 11,407 reviews, 10,486 issues
+This project ingests GitHub pull-request activity for `psf/requests`, `pallets/flask`, and `tiangolo/fastapi`, builds a PostgreSQL/dbt star schema, estimates the association between opening-time PR attributes and merging within 48 hours, and analyzes reviewer collaboration networks. The dashboard and RAG layer remain local-first.
 
 ## Architecture
 
@@ -26,49 +19,46 @@ graph TD
     I --> J
 ```
 
-## Key Results
+## Key results
 
-- **Ingestion:** Built a rate-limit-aware, incrementally checkpointed pipeline handling GitHub's main and secondary rate limits, pagination, and network retries across 50,000+ API calls.
-- **Data Warehouse:** Modeled a proper dimensional star schema in Postgres using dbt (3 dimension tables, 2 fact tables, 4 staging views).
-- **Machine Learning:** Trained a Gradient Boosting model to predict PR merge risk, iterating from 62% to 71% to **77.7% accuracy** through feature engineering (PR size, engagement signals, author history) and hyperparameter tuning. Top predictive features: comment count, first-time contributor status, and PR size.
-- **Network Analysis:** Used graph centrality metrics (in-degree, betweenness) to quantify "bus factor" risk. Found that `pallets/flask` has high review concentration (33.3% of reviews handled by one contributor) while `tiangolo/fastapi` has a healthy, distributed review culture (top reviewer handles only 7.5%).
-- **GenAI Layer:** Built a fully local RAG system (Chroma vector store plus Ollama-hosted Llama 3.2) that answers natural language questions grounded in real warehouse data and network analysis findings, with no paid API required.
-- **Dashboard:** Interactive Streamlit app with live metrics, repo comparisons, an ML-powered PR risk predictor, and a natural language query interface.
+The section below is rendered from committed result files by `scripts/render_results.py`; no metrics are typed into this README.
 
-## Tech Stack
+<!-- RESULTS_START -->
 
-**Languages:** Python, SQL
-**Data Engineering:** GitHub REST API, pandas, SQLAlchemy, dbt, PostgreSQL
-**Infrastructure:** Docker, Docker Compose, MinIO (S3-compatible storage), pgAdmin
-**Machine Learning:** scikit-learn (Gradient Boosting, GridSearchCV)
-**Graph Analysis:** NetworkX
-**GenAI:** ChromaDB (vector store), Sentence-Transformers (embeddings), Ollama (local LLM inference)
-**Visualization:** Streamlit, Plotly
+- Eligible PRs: 12131; excluded open PRs: 170.
+- Test range: 2025-06-04 02:24:04+00:00 to 2026-09-05 02:10:39+00:00.
 
-## Project Structure
+| Model | Accuracy | F1 | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|
+| Majority baseline | 0.6881 | 0.0000 | 0.5000 | 0.3119 |
+| Logistic regression | 0.8694 | 0.7972 | 0.9240 | 0.8477 |
+| Gradient boosting | 0.8603 | 0.7563 | 0.8984 | 0.8101 |
+| Leaky comparison | 0.7837 | 0.5478 | 0.8808 | 0.7497 |
 
-```
-pr-risk-network-pipeline/
-├── docker-compose.yml          # Postgres, MinIO, pgAdmin, Ollama
-├── ingestion/                  # GitHub API ingestion scripts
-├── pr_risk_dbt/                # dbt star schema models
-├── ml/                         # Feature engineering + model training
-├── network_analysis/           # Contributor network / bus factor analysis
-├── rag/                        # Vector index + RAG query system
-└── dashboard/                  # Streamlit application
-```
+### Network evidence
 
-## Running Locally
+- `psf/requests`: top reviewer share 0.2725; reviewers needed for 50%: 2.
+- `pallets/flask`: top reviewer share 0.3328; reviewers needed for 50%: 2.
+- `tiangolo/fastapi`: top reviewer share 0.0751; reviewers needed for 50%: 10.
 
-1. `docker-compose up -d` starts Postgres, MinIO, pgAdmin, and Ollama
-2. `docker exec -it pr_risk_ollama ollama pull llama3.2` downloads the local LLM
-3. Run ingestion scripts in `ingestion/` to pull GitHub data (requires a GitHub personal access token in `.env`)
-4. `cd pr_risk_dbt && dbt run` builds the warehouse
-5. `cd ml && python train_model.py` trains the risk model
-6. `cd network_analysis && python build_network.py` runs network analysis
-7. `cd rag && python build_index.py` builds the vector index
-8. `cd dashboard && streamlit run app.py` launches the dashboard
+<!-- RESULTS_END -->
 
-## Status
+## Statistical interpretation
 
-Complete
+`ml/analysis_stats.py` writes logistic-regression odds ratios with confidence intervals and Kaplan–Meier/Cox results. These are observational associations, not causal effects. Survival analysis censors closed-unmerged PRs at close time and open PRs at the latest observed timestamp; competing risks are not modeled.
+
+## Lessons and limitations
+
+- Post-opening comments, review comments, and commit counts were leakage and are excluded from the clean model. A labeled leaky comparison is retained only as evidence.
+- The split is chronological: the oldest 80% is training data and the newest 20% is the one-time test set. Model selection uses time-series cross-validation on training data only.
+- Only three repositories are represented. PR size is the final recorded size and can change after opening. The 48-hour threshold is a project choice.
+- The results describe associations in this dataset; they do not establish causation.
+
+## Reproduce
+
+1. Copy `.env.example` to `.env` and start Docker Desktop.
+2. Run `make up`, `make dbt`, `make train`, `make stats`, and `make network`.
+3. Run `make test` and then `py -3.11 scripts/render_results.py`.
+4. Launch the dashboard with `cd dashboard; streamlit run app.py`.
+
+Generated evidence is committed under `ml/results/` and `network_analysis/results/`. Model binaries, raw data, `.env`, dbt targets, and the local RAG store remain ignored.
