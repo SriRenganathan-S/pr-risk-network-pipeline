@@ -5,12 +5,12 @@
     "psf/requests": 2.1008912037037035,
     "tiangolo/fastapi": 27.844375
   },
-  "logrank_p_value": 1.922587299623689e-164,
+  "logrank_p_value": 1.661081585543533e-254,
   "cox": {
-    "is_first_pr_hazard_ratio": 0.6721461628832456,
-    "ci_lower": 0.6316493164893755,
-    "ci_upper": 0.7152393780612435,
-    "p_value": 5.09458007838264e-36
+    "is_first_pr_hazard_ratio": 0.5792618358231113,
+    "ci_lower": 0.5451573819999828,
+    "ci_upper": 0.6154998272428637,
+    "p_value": 1.3082687534172029e-69
   },
   "limitation": "Closed-unmerged and open PRs are censored; competing risks are not modeled."
 }

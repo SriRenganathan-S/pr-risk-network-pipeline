@@ -1,0 +1,16 @@
+{
+  "tables": {
+    "raw_pull_requests": 12301,
+    "raw_commits": 19763,
+    "raw_reviews": 11407,
+    "raw_issues": 10486,
+    "raw_pr_details": 12282,
+    "stg_pull_requests": 12301,
+    "stg_reviews": 11407,
+    "fact_pull_requests": 12301,
+    "fact_commits": 19763,
+    "dim_contributor": 12416,
+    "dim_repo": 3,
+    "dim_date": 6562
+  }
+}

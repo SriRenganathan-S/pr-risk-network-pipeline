@@ -1,4 +1,4 @@
-.PHONY: up load dbt dbt-test train stats network test all
+.PHONY: up load dbt dbt-test train stats network report test all
 PYTHON ?= python
 up:
 	docker compose up -d
@@ -14,6 +14,8 @@ stats:
 	cd ml && $(PYTHON) analysis_stats.py
 network:
 	cd network_analysis && $(PYTHON) build_network.py
+report:
+	$(PYTHON) scripts/render_results.py
 test:
 	$(PYTHON) -m pytest -q
-all: dbt train stats network
+all: dbt dbt-test train stats network report
