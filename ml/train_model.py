@@ -42,6 +42,7 @@ def main():
     models = {"majority_baseline": (majority, X_test), "logistic_regression": (logit, X_test), "gradient_boosting": (gb, X_test), "leaky_comparison": (leaky, test[leaky_cols].fillna(0))}
     out = {"seed": SEED, "target": "merged_within_48h", "n_prs_used": len(df), "excluded_open_prs": len(raw)-len(df), "train_size": len(train), "test_size": len(test), "train_date_range": [str(train.created_at.min()), str(train.created_at.max())], "test_date_range": [str(test.created_at.min()), str(test.created_at.max())], "class_balance": {str(k): float(v) for k,v in df.merged_within_48h.value_counts(normalize=True).sort_index().items()}, "feature_cols": feature_cols, "models": {}}
     for name, (model, X) in models.items(): out["models"][name] = metrics_for(model, X, y_test)
+    out["models"]["logistic_regression"]["bootstrap_ci_95"] = bootstrap_ci(logit, X_test, y_test)
     out["models"]["gradient_boosting"]["bootstrap_ci_95"] = bootstrap_ci(gb, X_test, y_test); out["best_params"] = gb_grid.best_params_; out["per_repo_metrics"] = {repo: metrics_for(gb, part[feature_cols], part["merged_within_48h"]) for repo, part in test.groupby("repo")}
     joblib.dump({"model": gb, "feature_cols": feature_cols, "target": "merged_within_48h"}, MODELS / "pr_risk_model.joblib")
     (RESULTS / "metrics.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
