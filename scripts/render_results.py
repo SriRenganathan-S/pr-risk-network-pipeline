@@ -16,12 +16,12 @@ NETWORK = json.loads(
 
 
 def fmt(value, digits=4):
-    """Run the fmt operation."""
+    """Format numeric value with the requested number of decimal digits."""
     return f"{value:.{digits}f}"
 
 
 def main():
-    """Run the main operation."""
+    """Render generated evidence files into the README results section."""
     models = METRICS["models"]
     gb = models["gradient_boosting"]
     leaky = models["leaky_comparison"]
@@ -42,7 +42,10 @@ def main():
     lines = [
         "<!-- RESULTS_START -->",
         "",
-        f"- Eligible PRs: {METRICS['n_prs_used']}; excluded open PRs: {METRICS['excluded_open_prs']}.",
+        (
+            f"- Eligible PRs: {METRICS['n_prs_used']}; "
+            f"excluded open PRs: {METRICS['excluded_open_prs']}."
+        ),
         f"- Test range: {METRICS['test_date_range'][0]} to {METRICS['test_date_range'][1]}.",
         "",
         "### Warehouse data summary",
@@ -67,12 +70,22 @@ def main():
     ]:
         item = models[key]
         lines.append(
-            f"| {label} | {fmt(item['accuracy'])} | {fmt(item['f1'])} | {fmt(item['roc_auc'])} | {fmt(item['pr_auc'])} |"
+            f"| {label} | {fmt(item['accuracy'])} | {fmt(item['f1'])} | "
+            f"{fmt(item['roc_auc'])} | {fmt(item['pr_auc'])} |"
         )
     lines += [
         "",
-        f"The fair leaky comparison scored {direction} than clean Gradient Boosting by {abs(leaky_delta):.4f} accuracy ({leaky['accuracy']:.4f} versus {gb['accuracy']:.4f}).",
-        f"Removing author-history features changed Gradient Boosting accuracy by {history_delta:+.4f} ({gb['accuracy']:.4f} versus {no_history['accuracy']:.4f}); this is an observed robustness comparison, not a causal estimate.",
+        (
+            f"The fair leaky comparison scored {direction} than clean Gradient Boosting by "
+            f"{abs(leaky_delta):.4f} accuracy ("
+            f"{leaky['accuracy']:.4f} versus {gb['accuracy']:.4f})."
+        ),
+        (
+            "Removing author-history features changed Gradient Boosting accuracy by "
+            f"{history_delta:+.4f} "
+            f"({gb['accuracy']:.4f} versus {no_history['accuracy']:.4f}); this is an observed "
+            "robustness comparison, not a causal estimate."
+        ),
         "",
         "### Test composition and per-repository metrics",
         "",
@@ -81,11 +94,16 @@ def main():
     ]
     for repo, item in METRICS["per_repo_metrics"].items():
         lines.append(
-            f"| `{repo}` | {item['test_count']} | {fmt(item['accuracy'])} | {fmt(item['f1'])} | {fmt(item['roc_auc'])} | {fmt(item['pr_auc'])} |"
+            f"| `{repo}` | {item['test_count']} | {fmt(item['accuracy'])} | "
+            f"{fmt(item['f1'])} | {fmt(item['roc_auc'])} | {fmt(item['pr_auc'])} |"
         )
     lines += [
         "",
-        f"{largest_repo} supplies {largest_count} of {METRICS['test_size']} test PRs ({largest_share:.1%}), so the pooled metrics are dominated by that repository's test composition.",
+        (
+            f"{largest_repo} supplies {largest_count} of {METRICS['test_size']} test PRs "
+            f"({largest_share:.1%}), so the pooled metrics are dominated by that repository's "
+            "test composition."
+        ),
         "",
         "### Odds ratios",
         "",
@@ -94,12 +112,19 @@ def main():
     ]
     for row in odds_rows[:7]:
         lines.append(
-            f"| `{row['term']}` | {float(row['odds_ratio']):.4f} | [{float(row['ci_lower']):.4f}, {float(row['ci_upper']):.4f}] | {float(row['p_value']):.3g} |"
+            f"| `{row['term']}` | {float(row['odds_ratio']):.4f} | "
+            f"[{float(row['ci_lower']):.4f}, {float(row['ci_upper']):.4f}] | "
+            f"{float(row['p_value']):.3g} |"
         )
     first = next(row for row in odds_rows if row["term"] == "is_first_pr")
     lines += [
         "",
-        f"The first-time-contributor odds ratio is {float(first['odds_ratio']):.4f} (95% CI {float(first['ci_lower']):.4f} to {float(first['ci_upper']):.4f}); in this observational model, first-time status is associated with lower odds of merging within 48 hours.",
+        (
+            f"The first-time-contributor odds ratio is {float(first['odds_ratio']):.4f} "
+            f"(95% CI {float(first['ci_lower']):.4f} to {float(first['ci_upper']):.4f}); "
+            "in this observational model, first-time status is associated with lower odds "
+            "of merging within 48 hours."
+        ),
         "",
         "### Survival analysis",
         "",
@@ -113,13 +138,20 @@ def main():
     cox = STATS["cox"]
     lines += [
         "",
-        f"The first-time versus returning-contributor log-rank p-value is {STATS['logrank_p_value']:.3g}. The Cox hazard ratio for first-time contributors is {cox['is_first_pr_hazard_ratio']:.4f} (95% CI {cox['ci_lower']:.4f} to {cox['ci_upper']:.4f}); the association is below 1 in this censored observational analysis.",
+        (
+            f"The first-time versus returning-contributor log-rank p-value is "
+            f"{STATS['logrank_p_value']:.3g}. The Cox hazard ratio for first-time contributors "
+            f"is {cox['is_first_pr_hazard_ratio']:.4f} (95% CI {cox['ci_lower']:.4f} to "
+            f"{cox['ci_upper']:.4f}); the association is below 1 in this censored "
+            "observational analysis."
+        ),
         "",
         "### Network evidence",
         "",
     ]
     lines += [
-        f"- `{repo}`: top reviewer share {item['top_reviewer_share']:.4f}; reviewers needed for 50%: {item['reviewers_needed_for_50_percent']}."
+        f"- `{repo}`: top reviewer share {item['top_reviewer_share']:.4f}; "
+        f"reviewers needed for 50%: {item['reviewers_needed_for_50_percent']}."
         for repo, item in NETWORK.items()
     ]
     lines += [

@@ -28,22 +28,25 @@ st.set_page_config(page_title="PR Risk & Network Analytics", layout="wide")
 
 @st.cache_resource
 def load_ml_model():
-    """Run the load_ml_model operation."""
+    """Load the persisted risk model and its ordered feature names."""
     data = joblib.load(MODEL_PATH)
     return data["model"], data["feature_cols"]
 
 
 @st.cache_data
 def load_json(path):
-    """Run the load_json operation."""
+    """Read and decode a JSON evidence file at path."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 @st.cache_data(ttl=300)
 def summary():
-    """Run the summary operation."""
+    """Query repository-level PR totals, merges, and average merge time."""
     return pd.read_sql(
-        "select repo,count(*) total_prs,sum(case when was_merged then 1 else 0 end) merged_prs,avg(hours_to_merge) avg_hours_to_merge from fact_pull_requests group by repo",
+        "select repo,count(*) total_prs,"
+        "sum(case when was_merged then 1 else 0 end) merged_prs,"
+        "avg(hours_to_merge) avg_hours_to_merge "
+        "from fact_pull_requests group by repo",
         engine,
     )
 
@@ -65,7 +68,8 @@ elif page == "Repo Comparison":
     if NETWORK_PATH.exists():
         for repo, item in load_json(NETWORK_PATH).items():
             st.write(
-                f"**{repo}**: top reviewer share {item['top_reviewer_share']:.1%}; {item['reviewers_needed_for_50_percent']} reviewer(s) account for 50% of reviews."
+                f"**{repo}**: top reviewer share {item['top_reviewer_share']:.1%}; "
+                f"{item['reviewers_needed_for_50_percent']} reviewer(s) account for 50% of reviews."
             )
 elif page == "PR Risk Predictor":
     st.title("PR Risk Predictor")
@@ -102,7 +106,8 @@ elif page == "PR Risk Predictor":
         p = model.predict(pd.DataFrame([x])[cols])[0]
         prob = model.predict_proba(pd.DataFrame([x])[cols])[0, 1]
         st.write(
-            f"Prediction: {'merged within 48 hours' if p else 'not merged within 48 hours'}; confidence {prob if p else 1-prob:.1%}"
+            f"Prediction: {'merged within 48 hours' if p else 'not merged within 48 hours'}; "
+            f"confidence {prob if p else 1-prob:.1%}"
         )
     if METRICS_PATH.exists():
         m = load_json(METRICS_PATH)["models"]["gradient_boosting"]
@@ -112,5 +117,6 @@ elif page == "PR Risk Predictor":
 else:
     st.title("Ask the Data (RAG)")
     st.info(
-        "The RAG interface remains available through rag/query.py. Build the local index before using this page."
+        "The RAG interface remains available through rag/query.py. "
+        "Build the local index before using this page."
     )

@@ -29,7 +29,7 @@ DB_PORT = os.getenv("WAREHOUSE_PORT", "5433")
 
 
 def get_engine():
-    """Run the get_engine operation."""
+    """Create a SQLAlchemy engine for the configured warehouse."""
     return create_engine(
         f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
     )
@@ -101,7 +101,7 @@ def add_author_history(df):
 
 
 def engineer_features(df):
-    """Run the engineer_features operation."""
+    """Build the eligible target and opening-time feature matrix from df."""
     df = add_author_history(df)
     eligible = df[df["merged_at"].notna() | df["closed_at"].notna()].copy()
     eligible[TARGET] = (
@@ -143,7 +143,7 @@ def engineer_features(df):
 
 
 def time_split(df, test_fraction=0.2):
-    """Run the time_split operation."""
+    """Sort df chronologically and return its oldest train and newest test partitions."""
     ordered = df.sort_values("created_at").reset_index(drop=True)
     cut = int(len(ordered) * (1 - test_fraction))
     return ordered.iloc[:cut].copy(), ordered.iloc[cut:].copy()

@@ -35,7 +35,7 @@ def fetch_issues(repo):
 
 
 def save_to_file(repo, data):
-    """Run the save_to_file operation."""
+    """Write fetched issue records to the dated repository JSON file."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_repo_name = repo.replace("/", "_")
     timestamp = datetime.now().strftime("%Y%m%d")
@@ -48,7 +48,7 @@ def save_to_file(repo, data):
 
 
 def main():
-    """Run the main operation."""
+    """Fetch and save issues for each configured repository."""
     for repo in REPOS:
         issues = fetch_issues(repo)
         save_to_file(repo, issues)

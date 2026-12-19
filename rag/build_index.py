@@ -58,7 +58,8 @@ def build_pr_documents():
         doc_text = (
             f"Pull request #{row['pr_number']} in {row['repo']} by {row['author']}: "
             f"\"{row['title']}\". Status: {merge_status}. "
-            f"Changed {row['changed_files']} files ({row['additions']} additions, {row['deletions']} deletions). "
+            f"Changed {row['changed_files']} files "
+            f"({row['additions']} additions, {row['deletions']} deletions). "
             f"Received {row['comments']} comments."
         )
         documents.append(doc_text)
@@ -91,7 +92,8 @@ def build_network_summary_documents():
         (
             "In the tiangolo/fastapi repository, review work is healthily distributed. "
             "The top reviewer, YuriiMotov, handles only 7.5% of all reviews, spread across "
-            "1,746 contributors. This is the healthiest review distribution of the three repos analyzed."
+            "1,746 contributors. This is the healthiest review distribution "
+            "of the three repos analyzed."
         ),
     ]
 
@@ -107,7 +109,7 @@ def build_network_summary_documents():
 
 
 def main():
-    """Run the main operation."""
+    """Embed warehouse and network documents into the local Chroma collection."""
     print("Loading embedding model (this downloads ~90MB the first time)...")
     model = SentenceTransformer("all-MiniLM-L6-v2")
 

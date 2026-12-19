@@ -18,7 +18,7 @@ OUTPUT_DIR = "../data/raw/pr_details"
 
 
 def load_latest_pr_file(repo):
-    """Run the load_latest_pr_file operation."""
+    """Load the newest raw pull-request JSON list for repo."""
     safe_repo_name = repo.replace("/", "_")
     pattern = os.path.join(PR_INPUT_DIR, f"{safe_repo_name}_*.json")
     files = sorted(glob.glob(pattern))
@@ -29,7 +29,7 @@ def load_latest_pr_file(repo):
 
 
 def get_output_path(repo):
-    """Run the get_output_path operation."""
+    """Create and return the dated output path for repo details."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_repo_name = repo.replace("/", "_")
     timestamp = datetime.now().strftime("%Y%m%d")
@@ -37,13 +37,13 @@ def get_output_path(repo):
 
 
 def save_to_file(filepath, data):
-    """Run the save_to_file operation."""
+    """Serialize PR detail records as indented JSON at filepath."""
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
 
 def fetch_pr_details_for_repo(repo):
-    """Run the fetch_pr_details_for_repo operation."""
+    """Fetch and checkpoint detailed API fields for every PR in repo."""
     pull_requests = load_latest_pr_file(repo)
     print(f"Fetching PR details for {len(pull_requests)} PRs in {repo}...")
 
@@ -85,7 +85,8 @@ def fetch_pr_details_for_repo(repo):
         if (i + 1) % 200 == 0:
             save_to_file(filepath, details)
             print(
-                f"  Checkpoint: {i + 1}/{len(pull_requests)} PRs processed, {len(details)} saved so far..."
+                f"  Checkpoint: {i + 1}/{len(pull_requests)} PRs processed, "
+                f"{len(details)} saved so far..."
             )
 
     save_to_file(filepath, details)
@@ -93,7 +94,7 @@ def fetch_pr_details_for_repo(repo):
 
 
 def main():
-    """Run the main operation."""
+    """Fetch PR details for every configured repository."""
     for repo in REPOS:
         fetch_pr_details_for_repo(repo)
 

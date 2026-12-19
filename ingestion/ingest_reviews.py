@@ -18,7 +18,7 @@ OUTPUT_DIR = "../data/raw/reviews"
 
 
 def load_latest_pr_file(repo):
-    """Run the load_latest_pr_file operation."""
+    """Load the newest raw pull-request JSON list for repo."""
     safe_repo_name = repo.replace("/", "_")
     pattern = os.path.join(PR_INPUT_DIR, f"{safe_repo_name}_*.json")
     files = sorted(glob.glob(pattern))
@@ -32,7 +32,7 @@ def load_latest_pr_file(repo):
 
 
 def get_output_path(repo):
-    """Run the get_output_path operation."""
+    """Create and return the dated review output path for repo."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_repo_name = repo.replace("/", "_")
     timestamp = datetime.now().strftime("%Y%m%d")
@@ -40,13 +40,13 @@ def get_output_path(repo):
 
 
 def save_to_file(filepath, data):
-    """Run the save_to_file operation."""
+    """Serialize review records as indented JSON at filepath."""
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
 
 def fetch_reviews_for_repo(repo):
-    """Run the fetch_reviews_for_repo operation."""
+    """Fetch, annotate, and checkpoint reviews for every PR in repo."""
     pull_requests = load_latest_pr_file(repo)
     print(f"Fetching reviews for {len(pull_requests)} PRs in {repo}...")
 
@@ -71,7 +71,8 @@ def fetch_reviews_for_repo(repo):
         if (i + 1) % 100 == 0:
             save_to_file(filepath, all_reviews)
             print(
-                f"  Checkpoint saved: {i + 1}/{len(pull_requests)} PRs, {len(all_reviews)} reviews so far..."
+                f"  Checkpoint saved: {i + 1}/{len(pull_requests)} PRs, "
+                f"{len(all_reviews)} reviews so far..."
             )
 
     save_to_file(filepath, all_reviews)
@@ -80,7 +81,7 @@ def fetch_reviews_for_repo(repo):
 
 
 def main():
-    """Run the main operation."""
+    """Fetch and save reviews for each configured repository."""
     for repo in REPOS:
         fetch_reviews_for_repo(repo)
 

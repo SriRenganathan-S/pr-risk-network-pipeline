@@ -25,7 +25,7 @@ def fetch_commits(repo):
 
 
 def save_to_file(repo, data):
-    """Run the save_to_file operation."""
+    """Write fetched commit records to the dated repository JSON file."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_repo_name = repo.replace("/", "_")
     timestamp = datetime.now().strftime("%Y%m%d")
@@ -38,7 +38,7 @@ def save_to_file(repo, data):
 
 
 def main():
-    """Run the main operation."""
+    """Fetch and save commits for each configured repository."""
     for repo in REPOS:
         commits = fetch_commits(repo)
         save_to_file(repo, commits)

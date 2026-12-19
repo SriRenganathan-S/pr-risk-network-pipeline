@@ -70,7 +70,7 @@ def flatten_pull_requests(repo, data):
 
 
 def flatten_commits(repo, data):
-    """Run the flatten_commits operation."""
+    """Convert nested GitHub commit objects into a tabular DataFrame."""
     rows = []
     for commit in data:
         commit_info = commit.get("commit", {})
@@ -92,7 +92,7 @@ def flatten_commits(repo, data):
 
 
 def flatten_reviews(repo, data):
-    """Run the flatten_reviews operation."""
+    """Convert nested review objects into a tabular DataFrame."""
     rows = []
     for review in data:
         rows.append(
@@ -112,7 +112,7 @@ def flatten_reviews(repo, data):
 
 
 def flatten_issues(repo, data):
-    """Run the flatten_issues operation."""
+    """Convert nested issue objects into a tabular DataFrame."""
     rows = []
     for issue in data:
         rows.append(
@@ -133,7 +133,7 @@ def flatten_issues(repo, data):
 
 
 def flatten_pr_details(repo, data):
-    """Run the flatten_pr_details operation."""
+    """Convert PR detail records into a tabular DataFrame."""
     rows = []
     for detail in data:
         rows.append(
@@ -152,7 +152,7 @@ def flatten_pr_details(repo, data):
 
 
 def load_and_save(folder, table_name, flatten_func):
-    """Run the load_and_save operation."""
+    """Load each repo's newest JSON, flatten it, and replace table_name."""
     print(f"\nProcessing {table_name}...")
     all_dfs = []
     for repo in REPOS:
@@ -180,7 +180,7 @@ def load_and_save(folder, table_name, flatten_func):
 
 
 def main():
-    """Run the main operation."""
+    """Load all raw GitHub JSON collections into PostgreSQL tables."""
     load_and_save("pull_requests", "raw_pull_requests", flatten_pull_requests)
     load_and_save("commits", "raw_commits", flatten_commits)
     load_and_save("reviews", "raw_reviews", flatten_reviews)

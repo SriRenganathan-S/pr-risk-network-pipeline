@@ -18,7 +18,7 @@ SEED = 42
 
 
 def main():
-    """Run the main operation."""
+    """Fit association and survival models and save statistical evidence."""
     OUT.mkdir(exist_ok=True)
     raw = load_pr_features()
     df, cols = engineer_features(raw)

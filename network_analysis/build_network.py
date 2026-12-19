@@ -45,7 +45,7 @@ def load_review_relationships():
 
 
 def build_graph_for_repo(df, repo):
-    """Build a directed graph: edge from author -> reviewer, weighted by how many times this pair occurs."""
+    """Build an author-to-reviewer graph weighted by pair review frequency."""
     repo_df = df[df["repo"] == repo]
 
     G = nx.DiGraph()
@@ -127,7 +127,7 @@ def analyze_network(G, repo_name):
 
 
 def main():
-    """Run the main operation."""
+    """Build each repository review graph and write its network summary."""
     print("Loading review relationships from warehouse...")
     df = load_review_relationships()
     print(f"Loaded {len(df)} author-reviewer relationships.")

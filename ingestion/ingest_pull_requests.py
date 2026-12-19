@@ -38,7 +38,7 @@ def save_to_file(repo, data):
 
 
 def main():
-    """Run the main operation."""
+    """Fetch and save pull requests for each configured repository."""
     for repo in REPOS:
         pull_requests = fetch_pull_requests(repo)
         save_to_file(repo, pull_requests)

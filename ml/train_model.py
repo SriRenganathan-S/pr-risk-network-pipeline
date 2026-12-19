@@ -37,7 +37,7 @@ GB_GRID = {"n_estimators": [100, 200], "max_depth": [2, 3], "learning_rate": [0.
 
 
 def metrics_for(model, X, y):
-    """Run the metrics_for operation."""
+    """Calculate classification and probability metrics for model on X and y."""
     pred = model.predict(X)
     proba = model.predict_proba(X)[:, 1]
     return {
@@ -53,7 +53,7 @@ def metrics_for(model, X, y):
 
 
 def bootstrap_ci(model, X, y, n=1000):
-    """Run the bootstrap_ci operation."""
+    """Estimate seeded percentile confidence intervals for accuracy and ROC-AUC."""
     rng = np.random.default_rng(SEED)
     y = np.asarray(y)
     X = X.reset_index(drop=True)
@@ -76,7 +76,7 @@ def bootstrap_ci(model, X, y, n=1000):
 
 
 def tune_gb(X, y):
-    """Run the tune_gb operation."""
+    """Tune Gradient Boosting on X and y with chronological cross-validation."""
     return GridSearchCV(
         GradientBoostingClassifier(random_state=SEED),
         GB_GRID,
@@ -87,7 +87,7 @@ def tune_gb(X, y):
 
 
 def write_data_summary():
-    """Run the write_data_summary operation."""
+    """Count key warehouse tables and write the data summary JSON artifact."""
     tables = [
         "raw_pull_requests",
         "raw_commits",
@@ -112,7 +112,7 @@ def write_data_summary():
 
 
 def main():
-    """Run the main operation."""
+    """Train, evaluate, and persist all requested PR risk model evidence."""
     RESULTS.mkdir(exist_ok=True)
     MODELS.mkdir(exist_ok=True)
     raw = load_pr_features()

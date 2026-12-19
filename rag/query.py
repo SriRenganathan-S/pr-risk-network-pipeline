@@ -58,7 +58,7 @@ Answer:"""
 
 
 def answer_question(question, model, collection):
-    """Run the answer_question operation."""
+    """Retrieve context for question, generate an answer, and print it."""
     print(f"\nQuestion: {question}")
     print("Retrieving relevant context...")
     context_docs = retrieve_relevant_documents(question, model, collection)
@@ -74,7 +74,7 @@ def answer_question(question, model, collection):
 
 
 def main():
-    """Run the main operation."""
+    """Load the local RAG models and serve an interactive question loop."""
     print("Loading embedding model...")
     model = SentenceTransformer("all-MiniLM-L6-v2")
 
