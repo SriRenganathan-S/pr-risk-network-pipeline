@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import chromadb
 import requests
 from sentence_transformers import SentenceTransformer
@@ -57,6 +58,7 @@ Answer:"""
 
 
 def answer_question(question, model, collection):
+    """Run the answer_question operation."""
     print(f"\nQuestion: {question}")
     print("Retrieving relevant context...")
     context_docs = retrieve_relevant_documents(question, model, collection)
@@ -72,6 +74,7 @@ def answer_question(question, model, collection):
 
 
 def main():
+    """Run the main operation."""
     print("Loading embedding model...")
     model = SentenceTransformer("all-MiniLM-L6-v2")
 

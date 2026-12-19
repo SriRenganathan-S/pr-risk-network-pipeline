@@ -1,9 +1,11 @@
+#!/usr/bin/env python3
+import glob
 import json
 import os
-import glob
+
 import pandas as pd
-from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
 
 load_dotenv()
 
@@ -17,7 +19,9 @@ DB_NAME = os.getenv("WAREHOUSE_DB", "pr_risk_pipeline")
 DB_HOST = "localhost"
 DB_PORT = "5433"
 
-engine = create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
+engine = create_engine(
+    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+)
 
 RAW_DATA_DIR = "../data/raw"
 REPOS = [
@@ -46,92 +50,109 @@ def flatten_pull_requests(repo, data):
     """Extract the fields we actually care about from GitHub's deeply nested PR objects."""
     rows = []
     for pr in data:
-        rows.append({
-            "repo": repo,
-            "pr_number": pr.get("number"),
-            "title": pr.get("title"),
-            "state": pr.get("state"),
-            "user_login": pr.get("user", {}).get("login") if pr.get("user") else None,
-            "created_at": pr.get("created_at"),
-            "updated_at": pr.get("updated_at"),
-            "closed_at": pr.get("closed_at"),
-            "merged_at": pr.get("merged_at"),
-            "draft": pr.get("draft"),
-            "comments_url": pr.get("comments_url"),
-            "html_url": pr.get("html_url"),
-        })
+        rows.append(
+            {
+                "repo": repo,
+                "pr_number": pr.get("number"),
+                "title": pr.get("title"),
+                "state": pr.get("state"),
+                "user_login": pr.get("user", {}).get("login") if pr.get("user") else None,
+                "created_at": pr.get("created_at"),
+                "updated_at": pr.get("updated_at"),
+                "closed_at": pr.get("closed_at"),
+                "merged_at": pr.get("merged_at"),
+                "draft": pr.get("draft"),
+                "comments_url": pr.get("comments_url"),
+                "html_url": pr.get("html_url"),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def flatten_commits(repo, data):
+    """Run the flatten_commits operation."""
     rows = []
     for commit in data:
         commit_info = commit.get("commit", {})
         author_info = commit_info.get("author", {}) or {}
         github_author = commit.get("author") or {}
-        rows.append({
-            "repo": repo,
-            "sha": commit.get("sha"),
-            "author_name": author_info.get("name"),
-            "author_email": author_info.get("email"),
-            "author_login": github_author.get("login"),
-            "commit_date": author_info.get("date"),
-            "message": commit_info.get("message"),
-            "html_url": commit.get("html_url"),
-        })
+        rows.append(
+            {
+                "repo": repo,
+                "sha": commit.get("sha"),
+                "author_name": author_info.get("name"),
+                "author_email": author_info.get("email"),
+                "author_login": github_author.get("login"),
+                "commit_date": author_info.get("date"),
+                "message": commit_info.get("message"),
+                "html_url": commit.get("html_url"),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def flatten_reviews(repo, data):
+    """Run the flatten_reviews operation."""
     rows = []
     for review in data:
-        rows.append({
-            "repo": repo,
-            "pr_number": review.get("pr_number"),
-            "review_id": review.get("id"),
-            "reviewer_login": review.get("user", {}).get("login") if review.get("user") else None,
-            "state": review.get("state"),
-            "submitted_at": review.get("submitted_at"),
-            "html_url": review.get("html_url"),
-        })
+        rows.append(
+            {
+                "repo": repo,
+                "pr_number": review.get("pr_number"),
+                "review_id": review.get("id"),
+                "reviewer_login": (
+                    review.get("user", {}).get("login") if review.get("user") else None
+                ),
+                "state": review.get("state"),
+                "submitted_at": review.get("submitted_at"),
+                "html_url": review.get("html_url"),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def flatten_issues(repo, data):
+    """Run the flatten_issues operation."""
     rows = []
     for issue in data:
-        rows.append({
-            "repo": repo,
-            "issue_number": issue.get("number"),
-            "title": issue.get("title"),
-            "state": issue.get("state"),
-            "user_login": issue.get("user", {}).get("login") if issue.get("user") else None,
-            "created_at": issue.get("created_at"),
-            "updated_at": issue.get("updated_at"),
-            "closed_at": issue.get("closed_at"),
-            "comments": issue.get("comments"),
-            "html_url": issue.get("html_url"),
-        })
+        rows.append(
+            {
+                "repo": repo,
+                "issue_number": issue.get("number"),
+                "title": issue.get("title"),
+                "state": issue.get("state"),
+                "user_login": issue.get("user", {}).get("login") if issue.get("user") else None,
+                "created_at": issue.get("created_at"),
+                "updated_at": issue.get("updated_at"),
+                "closed_at": issue.get("closed_at"),
+                "comments": issue.get("comments"),
+                "html_url": issue.get("html_url"),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def flatten_pr_details(repo, data):
+    """Run the flatten_pr_details operation."""
     rows = []
     for detail in data:
-        rows.append({
-            "repo": detail.get("repo"),
-            "pr_number": detail.get("pr_number"),
-            "additions": detail.get("additions"),
-            "deletions": detail.get("deletions"),
-            "changed_files": detail.get("changed_files"),
-            "comments": detail.get("comments"),
-            "review_comments": detail.get("review_comments"),
-            "commits_count": detail.get("commits"),
-        })
+        rows.append(
+            {
+                "repo": detail.get("repo"),
+                "pr_number": detail.get("pr_number"),
+                "additions": detail.get("additions"),
+                "deletions": detail.get("deletions"),
+                "changed_files": detail.get("changed_files"),
+                "comments": detail.get("comments"),
+                "review_comments": detail.get("review_comments"),
+                "commits_count": detail.get("commits"),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def load_and_save(folder, table_name, flatten_func):
+    """Run the load_and_save operation."""
     print(f"\nProcessing {table_name}...")
     all_dfs = []
     for repo in REPOS:
@@ -159,6 +180,7 @@ def load_and_save(folder, table_name, flatten_func):
 
 
 def main():
+    """Run the main operation."""
     load_and_save("pull_requests", "raw_pull_requests", flatten_pull_requests)
     load_and_save("commits", "raw_commits", flatten_commits)
     load_and_save("reviews", "raw_reviews", flatten_reviews)

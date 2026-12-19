@@ -1,7 +1,9 @@
+#!/usr/bin/env python3
 import json
 import os
 from datetime import datetime
-from github_client import get_paginated, BASE_URL
+
+from github_client import BASE_URL, get_paginated
 
 REPOS = [
     "psf/requests",
@@ -25,12 +27,15 @@ def fetch_issues(repo):
     raw_items = get_paginated(url, params)
 
     true_issues = [item for item in raw_items if "pull_request" not in item]
-    print(f"  Total items fetched: {len(raw_items)} (of which {len(true_issues)} are true issues, "
-          f"{len(raw_items) - len(true_issues)} were PRs and filtered out)")
+    print(
+        f"  Total items fetched: {len(raw_items)} (of which {len(true_issues)} are true issues, "
+        f"{len(raw_items) - len(true_issues)} were PRs and filtered out)"
+    )
     return true_issues
 
 
 def save_to_file(repo, data):
+    """Run the save_to_file operation."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_repo_name = repo.replace("/", "_")
     timestamp = datetime.now().strftime("%Y%m%d")
@@ -43,6 +48,7 @@ def save_to_file(repo, data):
 
 
 def main():
+    """Run the main operation."""
     for repo in REPOS:
         issues = fetch_issues(repo)
         save_to_file(repo, issues)

@@ -1,7 +1,9 @@
+#!/usr/bin/env python3
 import json
 import os
 from datetime import datetime
-from github_client import get_paginated, BASE_URL
+
+from github_client import BASE_URL, get_paginated
 
 REPOS = [
     "psf/requests",
@@ -36,6 +38,7 @@ def save_to_file(repo, data):
 
 
 def main():
+    """Run the main operation."""
     for repo in REPOS:
         pull_requests = fetch_pull_requests(repo)
         save_to_file(repo, pull_requests)

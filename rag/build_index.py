@@ -1,9 +1,11 @@
+#!/usr/bin/env python3
 import os
-import pandas as pd
+
 import chromadb
-from sqlalchemy import create_engine
-from sentence_transformers import SentenceTransformer
+import pandas as pd
 from dotenv import load_dotenv
+from sentence_transformers import SentenceTransformer
+from sqlalchemy import create_engine
 
 load_dotenv()
 
@@ -13,7 +15,9 @@ DB_NAME = os.getenv("WAREHOUSE_DB", "pr_risk_pipeline")
 DB_HOST = "localhost"
 DB_PORT = "5433"
 
-engine = create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
+engine = create_engine(
+    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+)
 
 CHROMA_DIR = "./chroma_db"
 
@@ -47,7 +51,8 @@ def build_pr_documents():
 
     for _, row in df.iterrows():
         merge_status = (
-            f"merged in {row['hours_to_merge']:.1f} hours" if row['was_merged'] and pd.notna(row['hours_to_merge'])
+            f"merged in {row['hours_to_merge']:.1f} hours"
+            if row["was_merged"] and pd.notna(row["hours_to_merge"])
             else "not merged"
         )
         doc_text = (
@@ -71,31 +76,38 @@ def build_network_summary_documents():
     # These are the real findings from our network analysis - hardcoded here
     # since they're summary-level insights, not per-row warehouse data.
     summaries = [
-        "In the psf/requests repository, review work is moderately concentrated. "
-        "The top reviewer, sigmavirus24, handles 27.2% of all reviews, followed by "
-        "nateprewitt at 26.0% and Lukasa at 18.3%. Together the top 3 reviewers handle "
-        "over 70% of all reviews in this repo.",
-
-        "In the pallets/flask repository, review work shows high concentration risk. "
-        "The top reviewer, davidism, handles 33.3% of all reviews and is also the most "
-        "central connector in the collaboration network. This represents a bus factor risk: "
-        "if davidism became unavailable, the review process would be significantly disrupted.",
-
-        "In the tiangolo/fastapi repository, review work is healthily distributed. "
-        "The top reviewer, YuriiMotov, handles only 7.5% of all reviews, spread across "
-        "1,746 contributors. This is the healthiest review distribution of the three repos analyzed.",
+        (
+            "In the psf/requests repository, review work is moderately concentrated. "
+            "The top reviewer, sigmavirus24, handles 27.2% of all reviews, followed by "
+            "nateprewitt at 26.0% and Lukasa at 18.3%. Together the top 3 reviewers handle "
+            "over 70% of all reviews in this repo."
+        ),
+        (
+            "In the pallets/flask repository, review work shows high concentration risk. "
+            "The top reviewer, davidism, handles 33.3% of all reviews and is also the most "
+            "central connector in the collaboration network. This represents a bus factor risk: "
+            "if davidism became unavailable, the review process would be significantly disrupted."
+        ),
+        (
+            "In the tiangolo/fastapi repository, review work is healthily distributed. "
+            "The top reviewer, YuriiMotov, handles only 7.5% of all reviews, spread across "
+            "1,746 contributors. This is the healthiest review distribution of the three repos analyzed."
+        ),
     ]
 
     documents = summaries
-    metadatas = [{"repo": "psf/requests", "type": "network_summary"},
-                 {"repo": "pallets/flask", "type": "network_summary"},
-                 {"repo": "tiangolo/fastapi", "type": "network_summary"}]
+    metadatas = [
+        {"repo": "psf/requests", "type": "network_summary"},
+        {"repo": "pallets/flask", "type": "network_summary"},
+        {"repo": "tiangolo/fastapi", "type": "network_summary"},
+    ]
     ids = ["network_summary_requests", "network_summary_flask", "network_summary_fastapi"]
 
     return documents, metadatas, ids
 
 
 def main():
+    """Run the main operation."""
     print("Loading embedding model (this downloads ~90MB the first time)...")
     model = SentenceTransformer("all-MiniLM-L6-v2")
 
@@ -120,10 +132,10 @@ def main():
     batch_size = 5000
     for i in range(0, len(all_docs), batch_size):
         collection.add(
-            documents=all_docs[i:i+batch_size],
-            embeddings=embeddings[i:i+batch_size].tolist(),
-            metadatas=all_metas[i:i+batch_size],
-            ids=all_ids[i:i+batch_size],
+            documents=all_docs[i : i + batch_size],
+            embeddings=embeddings[i : i + batch_size].tolist(),
+            metadatas=all_metas[i : i + batch_size],
+            ids=all_ids[i : i + batch_size],
         )
         print(f"  Inserted batch {i} to {min(i+batch_size, len(all_docs))}")
 

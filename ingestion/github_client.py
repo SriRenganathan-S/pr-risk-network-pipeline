@@ -1,9 +1,11 @@
+#!/usr/bin/env python3
 import os
 import time
+
 import requests
+from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -82,8 +84,10 @@ def get_paginated(url, params=None, max_attempts=3):
             # Secondary rate limit (abuse detection) - back off significantly and retry
             if response.status_code == 403 and "rate limit" in response.text.lower():
                 wait_time = 60 * attempt
-                print(f"  Secondary rate limit hit (attempt {attempt}/{max_attempts}). "
-                      f"Waiting {wait_time}s before retrying...")
+                print(
+                    f"  Secondary rate limit hit (attempt {attempt}/{max_attempts}). "
+                    f"Waiting {wait_time}s before retrying..."
+                )
                 time.sleep(wait_time)
                 continue
 

@@ -1,9 +1,11 @@
-import os
-import pandas as pd
-import networkx as nx
+#!/usr/bin/env python3
 import json
-from sqlalchemy import create_engine
+import os
+
+import networkx as nx
+import pandas as pd
 from dotenv import load_dotenv
+from sqlalchemy import create_engine
 
 load_dotenv()
 
@@ -13,7 +15,9 @@ DB_NAME = os.getenv("WAREHOUSE_DB", "pr_risk_pipeline")
 DB_HOST = os.getenv("WAREHOUSE_HOST", "localhost")
 DB_PORT = os.getenv("WAREHOUSE_PORT", "5433")
 
-engine = create_engine(f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}")
+engine = create_engine(
+    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+)
 
 
 def load_review_relationships():
@@ -45,7 +49,9 @@ def build_graph_for_repo(df, repo):
     repo_df = df[df["repo"] == repo]
 
     G = nx.DiGraph()
-    edge_counts = repo_df.groupby(["author_login", "reviewer_login"]).size().reset_index(name="weight")
+    edge_counts = (
+        repo_df.groupby(["author_login", "reviewer_login"]).size().reset_index(name="weight")
+    )
 
     for _, row in edge_counts.iterrows():
         G.add_edge(row["author_login"], row["reviewer_login"], weight=row["weight"])
@@ -70,18 +76,20 @@ def analyze_network(G, repo_name):
     in_degree = dict(G.in_degree(weight="weight"))
     top_reviewers = sorted(in_degree.items(), key=lambda x: x[1], reverse=True)[:10]
 
-    print(f"\nTop 10 reviewers by total reviews given (potential bottlenecks):")
+    print("\nTop 10 reviewers by total reviews given (potential bottlenecks):")
     for reviewer, count in top_reviewers:
         pct_of_total = (count / sum(in_degree.values())) * 100 if sum(in_degree.values()) > 0 else 0
         print(f"  {reviewer}: {count} reviews ({pct_of_total:.1f}% of all reviews in this repo)")
 
     # Betweenness centrality: who sits "between" other contributors in the
     # review network - removing them would fragment collaboration paths
-    nx.set_edge_attributes(G, {edge: 1 / data["weight"] for edge, data in G.edges.items()}, "distance")
+    nx.set_edge_attributes(
+        G, {edge: 1 / data["weight"] for edge, data in G.edges.items()}, "distance"
+    )
     betweenness = nx.betweenness_centrality(G, weight="distance")
     top_betweenness = sorted(betweenness.items(), key=lambda x: x[1], reverse=True)[:5]
 
-    print(f"\nTop 5 contributors by betweenness centrality (key connectors):")
+    print("\nTop 5 contributors by betweenness centrality (key connectors):")
     for contributor, score in top_betweenness:
         print(f"  {contributor}: {score:.4f}")
 
@@ -95,8 +103,10 @@ def analyze_network(G, repo_name):
             reviewers_needed += 1
             if cumulative >= sum(in_degree.values()) / 2:
                 break
-        print(f"\nTop-reviewer share: top reviewer ({top_reviewers[0][0]}) handles "
-              f"{top_reviewer_pct:.1f}% of all reviews in this repo.")
+        print(
+            f"\nTop-reviewer share: top reviewer ({top_reviewers[0][0]}) handles "
+            f"{top_reviewer_pct:.1f}% of all reviews in this repo."
+        )
         if top_reviewer_pct > 30:
             print("  -> HIGH CONCENTRATION RISK: this repo is heavily dependent on one reviewer.")
         elif top_reviewer_pct > 15:
@@ -117,6 +127,7 @@ def analyze_network(G, repo_name):
 
 
 def main():
+    """Run the main operation."""
     print("Loading review relationships from warehouse...")
     df = load_review_relationships()
     print(f"Loaded {len(df)} author-reviewer relationships.")
