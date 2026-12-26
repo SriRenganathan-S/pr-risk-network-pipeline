@@ -18,6 +18,11 @@ TABLES = [
 ]
 
 
+def setting(name, default):
+    value = os.getenv(name)
+    return value.strip() if value and value.strip() else default
+
+
 def pg_engine():
     return create_engine(
         "postgresql+psycopg2://"
@@ -59,9 +64,9 @@ def aggregates(cur, model_prefix="", raw_prefix=None):
 
 
 def main():
-    catalog = os.getenv("DATABRICKS_CATALOG", "workspace")
-    schema = os.getenv("DATABRICKS_SCHEMA", "pr_risk_dbt")
-    raw_schema = os.getenv("DATABRICKS_RAW_SCHEMA", "pr_risk_raw")
+    catalog = setting("DATABRICKS_CATALOG", "workspace")
+    schema = setting("DATABRICKS_SCHEMA", "pr_risk_dbt")
+    raw_schema = setting("DATABRICKS_RAW_SCHEMA", "pr_risk_raw")
     with pg_engine().connect() as pg:
         pg_result = aggregates(pg)
     dbx = dbx_connection()
@@ -90,9 +95,19 @@ def main():
         left, right = pg_result[key], dbx_result[key]
         same = left == right if key == "merged_pr_count" else abs(float(left or 0) - float(right or 0)) < 1e-9
         print(f"| {label} | {left} | {right} | {'yes' if same else 'NO'} |")
+    same_merged = pg_result["merged_pr_count"] == dbx_result["merged_pr_count"]
+    average_delta = abs(
+        float(pg_result["average_hours_to_merge"] or 0)
+        - float(dbx_result["average_hours_to_merge"] or 0)
+    )
+    same_average = average_delta <= 1e-9
     same_days = pg_result["day_of_week_counts"] == dbx_result["day_of_week_counts"]
     print(f"| day_of_week counts | {pg_result['day_of_week_counts']} | {dbx_result['day_of_week_counts']} | {'yes' if same_days else 'NO'} |")
-    output = {"postgres": pg_result, "databricks": dbx_result, "all_equal": all(r[3] for r in rows) and same_days}
+    output = {
+        "postgres": pg_result,
+        "databricks": dbx_result,
+        "all_equal": all(r[3] for r in rows) and same_merged and same_average and same_days,
+    }
     Path("databricks_comparison.json").write_text(json.dumps(output, indent=2, default=str), encoding="utf-8")
     raise SystemExit(0 if output["all_equal"] else 1)
 

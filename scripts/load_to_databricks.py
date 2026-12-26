@@ -20,8 +20,16 @@ TABLES = [
     "raw_issues",
     "raw_pr_details",
 ]
-CATALOG = os.getenv("DATABRICKS_CATALOG", "workspace")
-RAW_SCHEMA = os.getenv("DATABRICKS_RAW_SCHEMA", "pr_risk_raw")
+
+
+def setting(name, default):
+    value = os.getenv(name)
+    return value.strip() if value and value.strip() else default
+
+
+CATALOG = setting("DATABRICKS_CATALOG", "workspace")
+DBT_SCHEMA = setting("DATABRICKS_SCHEMA", "pr_risk_dbt")
+RAW_SCHEMA = setting("DATABRICKS_RAW_SCHEMA", "pr_risk_raw")
 VOLUME = "raw_ingest"
 
 
