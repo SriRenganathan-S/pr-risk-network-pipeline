@@ -1,0 +1,63 @@
+{
+  "postgres": {
+    "row_counts": {
+      "raw_pull_requests": 12301,
+      "raw_commits": 19763,
+      "raw_reviews": 11407,
+      "raw_issues": 10486,
+      "raw_pr_details": 12282,
+      "stg_pull_requests": 12301,
+      "stg_commits": 19763,
+      "stg_reviews": 11407,
+      "stg_issues": 10486,
+      "stg_pr_details": 12282,
+      "dim_contributor": 12416,
+      "dim_date": 6569,
+      "dim_repo": 3,
+      "fact_commits": 19763,
+      "fact_pull_requests": 12301
+    },
+    "merged_pr_count": 6912,
+    "average_hours_to_merge": "961.00300178433642042875",
+    "day_of_week_counts": {
+      "0": 1421,
+      "1": 2022,
+      "2": 1817,
+      "3": 1913,
+      "4": 1852,
+      "5": 1720,
+      "6": 1556
+    }
+  },
+  "databricks": {
+    "row_counts": {
+      "raw_pull_requests": 12301,
+      "raw_commits": 19763,
+      "raw_reviews": 11407,
+      "raw_issues": 10486,
+      "raw_pr_details": 12282,
+      "stg_pull_requests": 12301,
+      "stg_commits": 19763,
+      "stg_reviews": 11407,
+      "stg_issues": 10486,
+      "stg_pr_details": 12282,
+      "dim_contributor": 12416,
+      "dim_date": 6569,
+      "dim_repo": 3,
+      "fact_commits": 19763,
+      "fact_pull_requests": 12301
+    },
+    "merged_pr_count": 6912,
+    "average_hours_to_merge": "961.0030017843364255",
+    "day_of_week_counts": {
+      "0": 1421,
+      "1": 2022,
+      "2": 1817,
+      "3": 1913,
+      "4": 1852,
+      "5": 1720,
+      "6": 1556
+    }
+  },
+  "all_equal": true
+}

@@ -8,6 +8,9 @@ This project ingests GitHub activity for `psf/requests`, `pallets/flask`, and `t
 graph TD
     A[GitHub REST API] -->|Python ingestion scripts| B[Raw JSON files]
     B -->|pandas + SQLAlchemy| C[(Postgres: raw tables)]
+    C -->|read-only Parquet copy| K[(Databricks Unity Catalog volume)]
+    K --> L[Databricks raw tables]
+    L -->|dbt| M[Databricks staging views]
     C -->|dbt| D[Staging views]
     D --> E[Star Schema: fact_pull_requests, fact_commits]
     D --> F[Dimensions: dim_repo, dim_contributor, dim_date]
@@ -18,6 +21,41 @@ graph TD
     H --> J
     I --> J
 ```
+
+PostgreSQL remains the default dbt target. Databricks Free Edition is an additional
+warehouse: the loader reads the five PostgreSQL raw tables, writes Parquet through
+`workspace.pr_risk_raw.raw_ingest`, and creates managed raw tables for dbt. PostgreSQL
+is never written by the Databricks loader.
+
+## Databricks setup
+
+1. Copy `.env.example` to `.env` and fill in `DATABRICKS_HOST`,
+   `DATABRICKS_HTTP_PATH`, and `DATABRICKS_TOKEN`. Optional catalog/schema values
+   default to `workspace`, `pr_risk_dbt`, and `pr_risk_raw`.
+2. Create/use the project virtual environment and install `requirements.txt`.
+3. Start PostgreSQL with `docker compose up -d`.
+4. Run `python scripts/load_to_databricks.py` to copy raw data through the Unity
+   Catalog volume. It is safe to rerun.
+5. Run dbt from `pr_risk_dbt` with `dbt build --profiles-dir . --target postgres`
+   or `dbt build --profiles-dir . --target databricks`.
+
+## Warehouse parity result
+
+The comparison was run on the current data after both successful dbt builds.
+All 15 table row counts matched, as did the business aggregates:
+
+| Metric | PostgreSQL | Databricks | Same |
+|---|---:|---:|:---:|
+| Raw and modeled table row counts | 15 matching tables | 15 matching tables | yes |
+| Merged PR count | 6,912 | 6,912 | yes |
+| Average hours to merge | 961.0030017843364 | 961.0030017843364 | yes |
+| Day-of-week counts (Sunday = 0) | 0:1421, 1:2022, 2:1817, 3:1913, 4:1852, 5:1720, 6:1556 | 0:1421, 1:2022, 2:1817, 3:1913, 4:1852, 5:1720, 6:1556 | yes |
+
+Both dbt builds completed successfully with `PASS=31`, `ERROR=0`.
+
+GitHub Actions runs the Databricks build using the `DATABRICKS_HOST`,
+`DATABRICKS_HTTP_PATH`, and `DATABRICKS_TOKEN` GitHub Secrets. Catalog and schema
+can be set as repository Variables; otherwise the Free Edition defaults above apply.
 
 ## Key results
 

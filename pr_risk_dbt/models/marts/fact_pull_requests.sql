@@ -34,12 +34,12 @@ select
     case when pr.merged_at is not null then true else false end as was_merged,
     case
         when pr.merged_at is not null
-        then extract(epoch from (pr.merged_at - pr.created_at)) / 3600.0
+        then {{ hours_between('pr.merged_at', 'pr.created_at') }}
         else null
     end as hours_to_merge,
     case
         when pr.closed_at is not null and pr.merged_at is null
-        then extract(epoch from (pr.closed_at - pr.created_at)) / 3600.0
+        then {{ hours_between('pr.closed_at', 'pr.created_at') }}
         else null
     end as hours_to_close_without_merge,
     pr_details.additions,

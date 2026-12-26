@@ -4,7 +4,7 @@ select
     author_name,
     author_email,
     author_login,
-    commit_date::timestamp as commit_date,
+    {{ timestamp_utc('commit_date') }} as commit_date,
     message,
     html_url
 from {{ source('raw', 'raw_commits') }}

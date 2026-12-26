@@ -4,10 +4,10 @@ select
     title,
     state,
     user_login as author,
-    created_at::timestamp as created_at,
-    updated_at::timestamp as updated_at,
-    closed_at::timestamp as closed_at,
-    merged_at::timestamp as merged_at,
+    {{ timestamp_utc('created_at') }} as created_at,
+    {{ timestamp_utc('updated_at') }} as updated_at,
+    {{ timestamp_utc('closed_at') }} as closed_at,
+    {{ timestamp_utc('merged_at') }} as merged_at,
     draft,
     html_url
 from {{ source('raw', 'raw_pull_requests') }}

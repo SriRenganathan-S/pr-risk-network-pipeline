@@ -1,9 +1,5 @@
 with date_spine as (
-    select generate_series(
-        '2010-01-01'::date,
-        current_date + interval '1 year',
-        interval '1 day'
-    )::date as date_day
+    {{ date_spine() }}
 )
 
 select
@@ -12,7 +8,7 @@ select
     extract(year from date_day) as year,
     extract(month from date_day) as month,
     extract(day from date_day) as day,
-    extract(dow from date_day) as day_of_week,
-    to_char(date_day, 'Day') as day_name,
-    to_char(date_day, 'Month') as month_name
+    {{ day_of_week('date_day') }} as day_of_week,
+    {{ day_name('date_day') }} as day_name,
+    {{ month_name('date_day') }} as month_name
 from date_spine

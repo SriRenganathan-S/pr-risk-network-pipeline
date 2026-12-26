@@ -1,0 +1,35 @@
+name: dbt Databricks build
+
+on:
+  push:
+    branches: [main, databricks-migration]
+    paths:
+      - "pr_risk_dbt/**"
+      - ".github/workflows/dbt-databricks.yml"
+  pull_request:
+    paths:
+      - "pr_risk_dbt/**"
+      - ".github/workflows/dbt-databricks.yml"
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pr_risk_dbt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dbt Databricks adapter
+        run: pip install "dbt-databricks>=1.8"
+      - name: Build dbt models on Databricks
+        run: dbt build --profiles-dir . --target databricks
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+          DATABRICKS_CATALOG: ${{ vars.DATABRICKS_CATALOG || 'workspace' }}
+          DATABRICKS_SCHEMA: ${{ vars.DATABRICKS_SCHEMA || 'pr_risk_dbt' }}
+          DATABRICKS_RAW_SCHEMA: ${{ vars.DATABRICKS_RAW_SCHEMA || 'pr_risk_raw' }}
